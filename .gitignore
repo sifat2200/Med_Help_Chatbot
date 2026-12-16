@@ -66,3 +66,8 @@ SOURCES.txt
 dependency_links.txt
 requires.txt
 top_level.txt
+
+# =========================
+# Source documents
+# =========================
+data/*.pdf
