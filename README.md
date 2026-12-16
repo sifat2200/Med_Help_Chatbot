@@ -146,4 +146,4 @@ CSE299, Group 08, North South University: Shoumik Sarkar, Anik Barua, Md. Shefat
 
 ## License
 
-No license has been chosen yet, so all rights are reserved by the authors. Llama 2 is licensed separately by Meta.
+Released under the [MIT License](LICENSE). Llama 2 is licensed separately by Meta under the Llama 2 Community License.
