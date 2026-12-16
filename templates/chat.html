@@ -55,8 +55,10 @@
 					const minute = date.getMinutes();
 					const str_time = hour+":"+minute;
 					var rawText = $("#text").val();
+					if (!rawText.trim()) { event.preventDefault(); return; }
+					var escapeHtml = function (t) { return $("<div>").text(t).html(); };
 
-					var userHtml = '<div class="d-flex justify-content-end mb-4"><div class="msg_cotainer_send">' + rawText + '<span class="msg_time_send">'+ str_time + '</span></div><div class="img_cont_msg"><img src="https://i.ibb.co/d5b84Xw/Untitled-design.png" class="rounded-circle user_img_msg"></div></div>';
+					var userHtml = '<div class="d-flex justify-content-end mb-4"><div class="msg_cotainer_send">' + escapeHtml(rawText) + '<span class="msg_time_send">'+ str_time + '</span></div><div class="img_cont_msg"><span class="rounded-circle user_img_msg d-flex align-items-center justify-content-center" style="background:#5a7bd8;color:#fff;font-size:14px">You</span></div></div>';
 					
 					$("#text").val("");
 					$("#messageFormeight").append(userHtml);
@@ -68,7 +70,7 @@
 						type: "POST",
 						url: "/get",
 					}).done(function(data) {
-						var botHtml = '<div class="d-flex justify-content-start mb-4"><div class="img_cont_msg"><img src="https://www.prdistribution.com/spirit/uploads/pressreleases/2019/newsreleases/d83341deb75c4c4f6b113f27b1e42cd8-chatbot-florence-already-helps-thousands-of-patients-to-remember-their-medication.png" class="rounded-circle user_img_msg"></div><div class="msg_cotainer">' + data + '<span class="msg_time">' + str_time + '</span></div></div>';
+						var botHtml = '<div class="d-flex justify-content-start mb-4"><div class="img_cont_msg"><img src="{{ url_for(\'static\', filename=\'medhelp_logo.png\') }}" class="rounded-circle user_img_msg" alt="MedHelp"></div><div class="msg_cotainer">' + escapeHtml(data).replace(/\n/g, '<br>') + '<span class="msg_time">' + str_time + '</span></div></div>';
 						$("#messageFormeight").append($.parseHTML(botHtml));
 					});
 					event.preventDefault();
