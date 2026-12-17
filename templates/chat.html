@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070b1a">
+  <title>MedHelp – General health information</title>
+  <meta name="description" content="MedHelp: an AI assistant for general health information with cited sources. Not medical advice.">
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='logo.svg') }}">
+  <link rel="apple-touch-icon" href="{{ url_for('static', filename='medhelp_logo.png') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <!-- icon sprite (inline, no external requests) -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.5"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+    <symbol id="i-flip" viewBox="0 0 24 24"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.5 9a9 9 0 0 1 14.9-3.4L23 10M1 14l4.6 4.4A9 9 0 0 0 20.5 15"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></symbol>
+    <symbol id="i-pill" viewBox="0 0 24 24"><path d="M10.5 20.5a5 5 0 0 1-7-7l10-10a5 5 0 0 1 7 7z"/><path d="M8.5 8.5l7 7"/></symbol>
+    <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
+  </svg>
+
+  <div class="aurora" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i></div>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <img src="{{ url_for('static', filename='logo.svg') }}" alt="" class="brand-logo" width="46" height="46">
+        <div class="brand-text">
+          <h1>Med<span>Help</span></h1>
+          <p>General health information, with sources</p>
+        </div>
+      </div>
+      <div class="actions">
+        <span id="status" class="status" data-state="checking" title="Server status"><i class="dot"></i><span id="statusText">Checking…</span></span>
+        <button type="button" id="themeBtn" class="icon-btn" title="Switch light / dark theme" aria-label="Switch light or dark theme">
+          <svg class="ico ico-moon"><use href="#i-moon"/></svg><svg class="ico ico-sun"><use href="#i-sun"/></svg>
+        </button>
+        <button type="button" id="clearBtn" class="btn btn-ghost" title="Delete this conversation"><svg class="ico"><use href="#i-trash"/></svg><span class="lbl">Clear chat</span></button>
+        <button type="button" id="emergencyBtn" class="btn btn-danger" aria-expanded="false" aria-controls="emergencyPanel"><svg class="ico"><use href="#i-alert"/></svg><span class="lbl">Emergency help</span></button>
+      </div>
+    </header>
+
+    <section id="emergencyPanel" class="emergency-panel" hidden role="region" aria-label="Emergency guidance">
+      <strong>If this is an emergency, do not use this chat.</strong>
+      Call your local emergency number now (<b>999</b> in Bangladesh, 911 US/Canada, 112 EU, 999 UK) or go to the nearest emergency department.
+      Seek urgent care for: severe chest pain, trouble breathing, signs of stroke (face drooping, arm weakness, slurred speech), severe allergic reaction,
+      unconsciousness or seizure, heavy bleeding, suspected overdose or poisoning, or thoughts of harming yourself.
+    </section>
+
+    <div class="disclaimer" role="note">
+      <svg class="ico"><use href="#i-shield"/></svg>
+      <span>{{ disclaimer }}</span>
+    </div>
+
+    <main id="chat" class="chat" aria-live="polite" aria-label="Conversation">
+      <div id="empty" class="empty">
+        <div class="hero-logo" aria-hidden="true">
+          <span class="ring r1"></span><span class="ring r2"></span>
+          <img src="{{ url_for('static', filename='logo.svg') }}" alt="" width="92" height="92">
+        </div>
+        <svg class="heartbeat" viewBox="0 0 320 40" aria-hidden="true"><path pathLength="1" d="M0 20h96l12-16 16 32 14-24 8 8h174"/></svg>
+        <h2>How can I help your <em>health</em> today?</h2>
+        <p class="lead">Ask about a condition, a symptom, a medicine's general uses and side effects, or prevention. I answer from a library of medical guidelines and show exactly where each answer came from.</p>
+
+        <div class="cards">
+          <button type="button" class="card" data-ask="What are the common causes and treatment of typhoid fever?">
+            <svg class="ico"><use href="#i-pulse"/></svg><b>Ask a health question</b><span>Answers with page-level sources</span>
+          </button>
+          <button type="button" class="card" id="heroScan">
+            <svg class="ico"><use href="#i-camera"/></svg><b>Scan a prescription</b><span>Use your camera or a photo</span>
+          </button>
+          <button type="button" class="card" data-ask="When should antibiotics be used and when are they not needed?">
+            <svg class="ico"><use href="#i-pill"/></svg><b>Medicines, explained</b><span>Uses, side effects, safe use</span>
+          </button>
+        </div>
+
+        <div class="chips">
+          <button type="button" class="chip">What are common causes of allergies?</button>
+          <button type="button" class="chip">What is hypertension and how is it managed?</button>
+          <button type="button" class="chip">How is malaria prevented?</button>
+          <button type="button" class="chip">What are common side effects of antibiotics?</button>
+        </div>
+        <p class="small">I can't diagnose, prescribe, or advise on your personal medicine doses.</p>
+      </div>
+    </main>
+
+    <div id="toast" class="toast" role="alert" hidden></div>
+
+    <form id="composer" class="composer" autocomplete="off">
+      <input type="file" id="rxFile" accept="image/jpeg,image/png,image/webp" hidden>
+      <input type="file" id="rxCam" accept="image/*" capture="environment" hidden>
+      <div class="composer-box">
+        <button type="button" id="rxBtn" class="tool" title="Read medicine names from a photo of a printed prescription" aria-label="Scan a prescription photo" aria-haspopup="true" aria-expanded="false">
+          <svg class="ico"><use href="#i-camera"/></svg>
+        </button>
+        <div id="rxMenu" class="menu" role="menu" hidden>
+          <button type="button" role="menuitem" id="rxTake"><svg class="ico"><use href="#i-camera"/></svg>Take a photo</button>
+          <button type="button" role="menuitem" id="rxPick"><svg class="ico"><use href="#i-image"/></svg>Choose from gallery</button>
+        </div>
+        <label for="text" class="sr-only">Your question</label>
+        <textarea id="text" name="msg" rows="1" maxlength="1000" placeholder="Ask a health question…" required></textarea>
+        <button type="submit" id="send" class="send" aria-label="Send"><svg class="ico ico-send"><use href="#i-send"/></svg><svg class="ico ico-stop"><use href="#i-stop"/></svg></button>
+      </div>
+    </form>
+    <p class="foot">Do not share names, phone numbers or other personal details. Chats are kept only for this browser session and can be cleared at any time.
+      Prescription photos are read on this server only to find medicine names and are not saved. Cover your name and phone number first if you can.</p>
+  </div>
+
+  <!-- camera sheet -->
+  <div id="camera" class="camera" role="dialog" aria-modal="true" aria-label="Take a photo of the prescription" hidden>
+    <div class="camera-card">
+      <div class="camera-head">
+        <b>Scan a prescription</b>
+        <button type="button" id="camClose" class="icon-btn" aria-label="Close camera"><svg class="ico"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="viewport">
+        <video id="camVideo" playsinline muted autoplay></video>
+        <img id="camShot" alt="Captured prescription" hidden>
+        <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="scanline"></span></div>
+        <div id="camFlash" class="flash" aria-hidden="true"></div>
+        <p id="camMsg" class="cam-msg" hidden></p>
+      </div>
+      <p class="cam-tip">Lay the prescription flat in good light and fill the frame. Printed text works best. Cover your name and phone number if you can.</p>
+      <div class="cam-actions" id="camLive">
+        <button type="button" id="camFlip" class="icon-btn lg" aria-label="Switch camera"><svg class="ico"><use href="#i-flip"/></svg></button>
+        <button type="button" id="camSnap" class="shutter" aria-label="Take photo"><i></i></button>
+        <button type="button" id="camGallery" class="icon-btn lg" aria-label="Choose from gallery"><svg class="ico"><use href="#i-image"/></svg></button>
+      </div>
+      <div class="cam-actions" id="camReview" hidden>
+        <button type="button" id="camRetake" class="btn btn-ghost">Retake</button>
+        <button type="button" id="camUse" class="btn btn-primary"><svg class="ico"><use href="#i-check"/></svg>Use this photo</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

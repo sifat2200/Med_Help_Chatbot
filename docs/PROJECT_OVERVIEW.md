@@ -24,7 +24,9 @@ The project demonstrates how an AI chatbot can combine a language model with ret
 3. The application performs the configured retrieval workflow.
 4. Relevant information is obtained from the vector database.
 5. The language model uses the available context to generate a response.
-6. The response is returned through the web interface.
+6. The response is checked by safety rules, returned with citations (document, page, excerpt), and shown in the web interface.
+
+Urgent or unsafe requests (emergencies, prescribing, personal dosing, injection attempts) are handled by deterministic rules before the model is called.
 
 ## Portfolio Positioning
 

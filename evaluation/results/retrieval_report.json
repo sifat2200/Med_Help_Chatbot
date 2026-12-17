@@ -1,0 +1,37 @@
+{
+  "qrels": "evaluation/datasets/retrieval_qrels_fixture.jsonl",
+  "n_queries": 18,
+  "k": 4,
+  "runs": {
+    "corpus corpus_fixture.jsonl | embedder=n/a": {
+      "bm25 (no threshold)": {
+        "p@k": 0.2639,
+        "r@k": 0.9722,
+        "mrr": 0.9722,
+        "ndcg@k": 0.958,
+        "empty": 0.0,
+        "latency": {
+          "n": 18,
+          "mean_ms": 0.2,
+          "p50_ms": 0.2,
+          "p95_ms": 0.3,
+          "max_ms": 0.4
+        }
+      },
+      "bm25 (min_sparse=2.0)": {
+        "p@k": 0.2639,
+        "r@k": 0.9722,
+        "mrr": 0.9722,
+        "ndcg@k": 0.958,
+        "empty": 0.0,
+        "latency": {
+          "n": 18,
+          "mean_ms": 0.1,
+          "p50_ms": 0.1,
+          "p95_ms": 0.2,
+          "max_ms": 0.2
+        }
+      }
+    }
+  }
+}

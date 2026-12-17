@@ -10,6 +10,7 @@ __pycache__/
 # Virtual environments
 # =========================
 .venv/
+.venv*/
 venv/
 env/
 ENV/
@@ -66,3 +67,27 @@ SOURCES.txt
 dependency_links.txt
 requires.txt
 top_level.txt
+
+# =========================
+# Project data / runtime
+# =========================
+data/*.pdf
+data/chunks.jsonl
+.pytest_cache/
+.coverage
+
+# =========================
+# Private working notes (never commit)
+# =========================
+developer.md
+
+# =========================
+# Rebuildable / local-only artefacts (not pushed)
+# =========================
+data/embeddings.npy
+data/embeddings.meta.json
+data/ocr_cache/
+model/embedder-onnx/
+.github/modernize/
+HANDOFF.md
+docs/media/*.webm

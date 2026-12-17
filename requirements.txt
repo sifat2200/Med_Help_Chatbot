@@ -1,8 +1,17 @@
-ctransformers==0.2.27
-sentence-transformers==2.6.1
+# Runtime dependencies. Original pins are preserved; additions are marked (new).
+ctransformers==0.2.27          # runs the legacy GGML (.bin) Llama-2 model on CPU
+llama-cpp-python>=0.3.2        # (new) runs GGUF Llama-2 models; ~3x faster prompt processing. Windows: pip install --only-binary=:all: llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+sentence-transformers==2.6.1   # all-MiniLM-L6-v2 embeddings (+ optional cross-encoder reranker)
 pinecone-client==3.1.0
 langchain==0.2.3
-flask
+langchain-community>=0.2.4,<0.3   # (new, explicit) provides the CTransformers LLM wrapper used in src/llm.py
+flask>=3.0,<4
 pypdf
 python-dotenv
--e .
+gunicorn>=22.0; sys_platform != "win32"   # (new) production WSGI server used by the Docker image
+pytesseract>=0.3.10            # (new) prescription-photo reader; also needs the Tesseract program itself (see DEPLOYMENT.md)
+opencv-python-headless>=4.8,<4.11   # (new) photo clean-up; <4.11 keeps numpy 1.x compatible with torch/sentence-transformers pins
+Pillow>=10.1                  # (new) image decoding / metadata stripping
+cryptography>=41           # (new) pypdf needs it to open AES-encrypted PDFs (many publisher PDFs are)
+pypdfium2                      # (new) renders scanned PDF pages so Tesseract can OCR them
+numpy                          # (new) local embeddings search (data/embeddings.npy)

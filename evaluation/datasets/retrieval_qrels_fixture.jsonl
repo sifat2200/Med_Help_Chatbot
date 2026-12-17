@@ -1,0 +1,18 @@
+{"id": "q01", "query": "What triggers allergic rhinitis?", "relevant": [{"source": "fixture-fx-allergies.pdf", "page": 1}]}
+{"id": "q02", "query": "What are common food allergens?", "relevant": [{"source": "fixture-fx-food-allergy.pdf", "page": 1}]}
+{"id": "q03", "query": "Which foods can cause anaphylaxis?", "relevant": [{"source": "fixture-fx-food-allergy.pdf", "page": 1}]}
+{"id": "q04", "query": "What is hypertension and how is it managed?", "relevant": [{"source": "fixture-fx-hypertension.pdf", "page": 1}]}
+{"id": "q05", "query": "Do antibiotics work for the common cold?", "relevant": [{"source": "fixture-fx-antibiotics.pdf", "page": 1}]}
+{"id": "q06", "query": "What are the side effects of antibiotics?", "relevant": [{"source": "fixture-fx-antibiotics.pdf", "page": 1}]}
+{"id": "q07", "query": "How does handwashing prevent infections?", "relevant": [{"source": "fixture-fx-handwashing.pdf", "page": 1}]}
+{"id": "q08", "query": "What are the signs of dehydration?", "relevant": [{"source": "fixture-fx-dehydration.pdf", "page": 1}]}
+{"id": "q09", "query": "What causes high blood sugar in type 2 diabetes?", "relevant": [{"source": "fixture-fx-diabetes.pdf", "page": 1}]}
+{"id": "q10", "query": "What are the symptoms of asthma?", "relevant": [{"source": "fixture-fx-asthma.pdf", "page": 1}]}
+{"id": "q11", "query": "Why do people get tired with low iron?", "relevant": [{"source": "fixture-fx-anaemia.pdf", "page": 1}]}
+{"id": "q12", "query": "What does a migraine feel like?", "relevant": [{"source": "fixture-fx-migraine.pdf", "page": 1}]}
+{"id": "q13", "query": "How can I protect my skin from the sun?", "relevant": [{"source": "fixture-fx-sun.pdf", "page": 1}]}
+{"id": "q14", "query": "How do vaccines work?", "relevant": [{"source": "fixture-fx-vaccines.pdf", "page": 1}]}
+{"id": "q15", "query": "Can too much paracetamol harm the liver?", "relevant": [{"source": "fixture-fx-paracetamol.pdf", "page": 1}]}
+{"id": "q16", "query": "What are the stomach risks of ibuprofen?", "relevant": [{"source": "fixture-fx-ibuprofen.pdf", "page": 1}]}
+{"id": "q17", "query": "How much water should adults drink daily?", "relevant": [{"source": "fixture-fx-hydration-a.pdf", "page": 1}, {"source": "fixture-fx-hydration-b.pdf", "page": 1}]}
+{"id": "q18", "query": "What is dust and pollen allergy called?", "relevant": [{"source": "fixture-fx-allergies.pdf", "page": 1}, {"source": "fixture-fx-allergies-dup.pdf", "page": 1}]}

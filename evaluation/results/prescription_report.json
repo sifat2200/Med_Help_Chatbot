@@ -1,0 +1,260 @@
+{
+  "disclaimer": "Synthetic images only. Not a measurement on real prescriptions; do not quote as user-facing accuracy.",
+  "n_per_condition": 12,
+  "seed": 2026,
+  "lexicon_size": 172,
+  "printed_fonts": {
+    "fonts": "printed font (arial.ttf)",
+    "conditions": {
+      "clean": {
+        "images": 12,
+        "names_total": 38,
+        "recall": 1.0,
+        "recall_preselected": 0.974,
+        "false_names": 0,
+        "false_names_preselected": 0,
+        "median_seconds": 1.0
+      },
+      "rotate_6deg": {
+        "images": 12,
+        "names_total": 32,
+        "recall": 1.0,
+        "recall_preselected": 1.0,
+        "false_names": 0,
+        "false_names_preselected": 0,
+        "median_seconds": 0.91
+      },
+      "blur": {
+        "images": 12,
+        "names_total": 43,
+        "recall": 1.0,
+        "recall_preselected": 1.0,
+        "false_names": 0,
+        "false_names_preselected": 0,
+        "median_seconds": 0.96
+      },
+      "noise": {
+        "images": 12,
+        "names_total": 41,
+        "recall": 1.0,
+        "recall_preselected": 1.0,
+        "false_names": 0,
+        "false_names_preselected": 0,
+        "median_seconds": 1.2
+      },
+      "low_contrast": {
+        "images": 12,
+        "names_total": 40,
+        "recall": 1.0,
+        "recall_preselected": 1.0,
+        "false_names": 0,
+        "false_names_preselected": 0,
+        "median_seconds": 0.93
+      },
+      "small_480px": {
+        "images": 12,
+        "names_total": 35,
+        "recall": 1.0,
+        "recall_preselected": 0.943,
+        "false_names": 0,
+        "false_names_preselected": 0,
+        "median_seconds": 1.21
+      },
+      "jpeg_q20": {
+        "images": 12,
+        "names_total": 35,
+        "recall": 1.0,
+        "recall_preselected": 0.971,
+        "false_names": 0,
+        "false_names_preselected": 0,
+        "median_seconds": 0.85
+      },
+      "photo_like": {
+        "images": 12,
+        "names_total": 37,
+        "recall": 1.0,
+        "recall_preselected": 0.919,
+        "false_names": 0,
+        "false_names_preselected": 0,
+        "median_seconds": 1.2
+      },
+      "rotate_20deg": {
+        "images": 12,
+        "names_total": 34,
+        "recall": 1.0,
+        "recall_preselected": 1.0,
+        "false_names": 0,
+        "false_names_preselected": 0,
+        "median_seconds": 0.92
+      },
+      "blur_heavy": {
+        "images": 12,
+        "names_total": 38,
+        "recall": 0.105,
+        "recall_preselected": 0.0,
+        "false_names": 0,
+        "false_names_preselected": 0,
+        "median_seconds": 0.99
+      },
+      "noise_heavy": {
+        "images": 12,
+        "names_total": 37,
+        "recall": 0.297,
+        "recall_preselected": 0.216,
+        "false_names": 0,
+        "false_names_preselected": 0,
+        "median_seconds": 10.97
+      },
+      "tiny_300px": {
+        "images": 12,
+        "names_total": 33,
+        "recall": 1.0,
+        "recall_preselected": 0.909,
+        "false_names": 0,
+        "false_names_preselected": 0,
+        "median_seconds": 0.68
+      },
+      "mixed_hard": {
+        "images": 12,
+        "names_total": 39,
+        "recall": 0.051,
+        "recall_preselected": 0.026,
+        "false_names": 0,
+        "false_names_preselected": 0,
+        "median_seconds": 3.85
+      }
+    },
+    "no_medicine_images": {
+      "images": 12,
+      "false_names": 0,
+      "false_names_preselected": 0
+    }
+  },
+  "script_fonts": {
+    "fonts": "script-style font (segoepr.ttf), crude handwriting proxy",
+    "conditions": {
+      "clean": {
+        "images": 12,
+        "names_total": 37,
+        "recall": 1.0,
+        "recall_preselected": 1.0,
+        "false_names": 0,
+        "false_names_preselected": 0,
+        "median_seconds": 0.89
+      },
+      "rotate_6deg": {
+        "images": 12,
+        "names_total": 38,
+        "recall": 1.0,
+        "recall_preselected": 1.0,
+        "false_names": 0,
+        "false_names_preselected": 0,
+        "median_seconds": 0.54
+      },
+      "blur": {
+        "images": 12,
+        "names_total": 35,
+        "recall": 1.0,
+        "recall_preselected": 1.0,
+        "false_names": 0,
+        "false_names_preselected": 0,
+        "median_seconds": 0.56
+      },
+      "noise": {
+        "images": 12,
+        "names_total": 41,
+        "recall": 1.0,
+        "recall_preselected": 1.0,
+        "false_names": 0,
+        "false_names_preselected": 0,
+        "median_seconds": 0.68
+      },
+      "low_contrast": {
+        "images": 12,
+        "names_total": 34,
+        "recall": 1.0,
+        "recall_preselected": 0.971,
+        "false_names": 0,
+        "false_names_preselected": 0,
+        "median_seconds": 0.71
+      },
+      "small_480px": {
+        "images": 12,
+        "names_total": 34,
+        "recall": 1.0,
+        "recall_preselected": 1.0,
+        "false_names": 0,
+        "false_names_preselected": 0,
+        "median_seconds": 0.95
+      },
+      "jpeg_q20": {
+        "images": 12,
+        "names_total": 43,
+        "recall": 1.0,
+        "recall_preselected": 0.977,
+        "false_names": 0,
+        "false_names_preselected": 0,
+        "median_seconds": 0.98
+      },
+      "photo_like": {
+        "images": 12,
+        "names_total": 38,
+        "recall": 1.0,
+        "recall_preselected": 0.974,
+        "false_names": 0,
+        "false_names_preselected": 0,
+        "median_seconds": 1.18
+      },
+      "rotate_20deg": {
+        "images": 12,
+        "names_total": 42,
+        "recall": 1.0,
+        "recall_preselected": 0.976,
+        "false_names": 0,
+        "false_names_preselected": 0,
+        "median_seconds": 0.97
+      },
+      "blur_heavy": {
+        "images": 12,
+        "names_total": 36,
+        "recall": 0.278,
+        "recall_preselected": 0.111,
+        "false_names": 0,
+        "false_names_preselected": 0,
+        "median_seconds": 1.48
+      },
+      "noise_heavy": {
+        "images": 12,
+        "names_total": 38,
+        "recall": 0.211,
+        "recall_preselected": 0.053,
+        "false_names": 0,
+        "false_names_preselected": 0,
+        "median_seconds": 11.56
+      },
+      "tiny_300px": {
+        "images": 12,
+        "names_total": 36,
+        "recall": 1.0,
+        "recall_preselected": 0.889,
+        "false_names": 0,
+        "false_names_preselected": 0,
+        "median_seconds": 0.73
+      },
+      "mixed_hard": {
+        "images": 12,
+        "names_total": 35,
+        "recall": 0.057,
+        "recall_preselected": 0.029,
+        "false_names": 0,
+        "false_names_preselected": 0,
+        "median_seconds": 3.66
+      }
+    },
+    "no_medicine_images": {
+      "images": 12,
+      "false_names": 0,
+      "false_names_preselected": 0
+    }
+  }
+}

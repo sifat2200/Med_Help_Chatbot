@@ -1,0 +1,40 @@
+# docker compose up --build            -> http://127.0.0.1:8080
+# docker compose --profile https up    -> adds a Caddy reverse proxy with automatic HTTPS (set DOMAIN in .env)
+services:
+  medhelp:
+    build: .
+    image: medhelp:latest
+    env_file:                            # PINECONE_API_KEY etc. - never baked into the image
+      - path: .env
+        required: false
+    environment:
+      HOST: 0.0.0.0
+      PORT: "8080"
+    ports:
+      - "127.0.0.1:8080:8080"            # localhost only; expose publicly only through the HTTPS proxy
+    volumes:
+      - ./model:/app/model:ro            # llama-2-7b-chat.ggmlv3.q4_0.bin lives here
+      - ./data:/app/data                 # PDFs in, chunks.jsonl out (BM25 index)
+      - hf-cache:/home/app/.cache/huggingface   # embedding model cache (persists across restarts)
+    mem_limit: 10g                       # 7B q4_0 needs ~4-5 GB + embeddings; lower values risk OOM-kill
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+
+  caddy:
+    profiles: ["https"]
+    image: caddy:2
+    ports: ["80:80", "443:443"]
+    environment:
+      DOMAIN: ${DOMAIN:-localhost}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+    depends_on: [medhelp]
+    restart: unless-stopped
+
+volumes:
+  hf-cache:
+  caddy-data:

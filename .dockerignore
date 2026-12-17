@@ -1,0 +1,27 @@
+.git
+.github
+.venv
+__pycache__
+*.pyc
+.pytest_cache
+.env
+.env.*
+!.env.example
+model/*.bin
+model/*.gguf
+data/*.pdf
+research
+docs
+tests
+evaluation/results
+*.md
+!README.md
+Dockerfile
+docker-compose.yml
+
+developer.md
+HANDOFF.md
+
+# documentation and private notes are not needed in the image
+*.md
+**/*.md

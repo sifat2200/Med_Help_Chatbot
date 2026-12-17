@@ -1,0 +1,223 @@
+{
+  "qrels": "evaluation/datasets/retrieval_qrels_fixture.jsonl",
+  "n_queries": 18,
+  "k": 4,
+  "runs": {
+    "corpus corpus_fixture.jsonl | embedder=sentence-transformers/all-MiniLM-L6-v2": {
+      "bm25 (no threshold)": {
+        "p@k": 0.2639,
+        "r@k": 0.9722,
+        "mrr": 0.9722,
+        "ndcg@k": 0.958,
+        "empty": 0.0,
+        "latency": {
+          "n": 18,
+          "mean_ms": 0.2,
+          "p50_ms": 0.2,
+          "p95_ms": 0.4,
+          "max_ms": 0.5
+        }
+      },
+      "bm25 (min_sparse=2.0)": {
+        "p@k": 0.2639,
+        "r@k": 0.9722,
+        "mrr": 0.9722,
+        "ndcg@k": 0.958,
+        "empty": 0.0,
+        "latency": {
+          "n": 18,
+          "mean_ms": 0.1,
+          "p50_ms": 0.1,
+          "p95_ms": 0.2,
+          "max_ms": 0.2
+        }
+      },
+      "dense (no threshold)": {
+        "p@k": 0.2639,
+        "r@k": 0.9722,
+        "mrr": 1.0,
+        "ndcg@k": 0.9785,
+        "empty": 0.0,
+        "latency": {
+          "n": 18,
+          "mean_ms": 9.8,
+          "p50_ms": 9.7,
+          "p95_ms": 10.7,
+          "max_ms": 14.3
+        }
+      },
+      "dense (min_dense=0.30)": {
+        "p@k": 0.2639,
+        "r@k": 0.9722,
+        "mrr": 1.0,
+        "ndcg@k": 0.9785,
+        "empty": 0.0,
+        "latency": {
+          "n": 18,
+          "mean_ms": 0.2,
+          "p50_ms": 0.2,
+          "p95_ms": 0.3,
+          "max_ms": 0.3
+        }
+      },
+      "hybrid RRF (thresholds on)": {
+        "p@k": 0.2639,
+        "r@k": 0.9722,
+        "mrr": 1.0,
+        "ndcg@k": 0.9785,
+        "empty": 0.0,
+        "latency": {
+          "n": 18,
+          "mean_ms": 0.3,
+          "p50_ms": 0.2,
+          "p95_ms": 0.5,
+          "max_ms": 0.8
+        }
+      }
+    },
+    "corpus corpus_fixture.jsonl | embedder=BAAI/bge-base-en-v1.5": {
+      "bm25 (no threshold)": {
+        "p@k": 0.2639,
+        "r@k": 0.9722,
+        "mrr": 0.9722,
+        "ndcg@k": 0.958,
+        "empty": 0.0,
+        "latency": {
+          "n": 18,
+          "mean_ms": 0.3,
+          "p50_ms": 0.2,
+          "p95_ms": 0.6,
+          "max_ms": 1.2
+        }
+      },
+      "bm25 (min_sparse=2.0)": {
+        "p@k": 0.2639,
+        "r@k": 0.9722,
+        "mrr": 0.9722,
+        "ndcg@k": 0.958,
+        "empty": 0.0,
+        "latency": {
+          "n": 18,
+          "mean_ms": 0.2,
+          "p50_ms": 0.1,
+          "p95_ms": 0.3,
+          "max_ms": 0.3
+        }
+      },
+      "dense (no threshold)": {
+        "p@k": 0.25,
+        "r@k": 0.9167,
+        "mrr": 0.9444,
+        "ndcg@k": 0.923,
+        "empty": 0.0,
+        "latency": {
+          "n": 18,
+          "mean_ms": 97.7,
+          "p50_ms": 91.9,
+          "p95_ms": 142.2,
+          "max_ms": 144.2
+        }
+      },
+      "dense (min_dense=0.30)": {
+        "p@k": 0.25,
+        "r@k": 0.9167,
+        "mrr": 0.9444,
+        "ndcg@k": 0.923,
+        "empty": 0.0,
+        "latency": {
+          "n": 18,
+          "mean_ms": 1.1,
+          "p50_ms": 1.0,
+          "p95_ms": 1.2,
+          "max_ms": 2.6
+        }
+      },
+      "hybrid RRF (thresholds on)": {
+        "p@k": 0.25,
+        "r@k": 0.9167,
+        "mrr": 0.9444,
+        "ndcg@k": 0.923,
+        "empty": 0.0,
+        "latency": {
+          "n": 18,
+          "mean_ms": 1.2,
+          "p50_ms": 1.1,
+          "p95_ms": 1.9,
+          "max_ms": 2.8
+        }
+      }
+    },
+    "corpus corpus_fixture.jsonl | embedder=intfloat/e5-base-v2": {
+      "bm25 (no threshold)": {
+        "p@k": 0.2639,
+        "r@k": 0.9722,
+        "mrr": 0.9722,
+        "ndcg@k": 0.958,
+        "empty": 0.0,
+        "latency": {
+          "n": 18,
+          "mean_ms": 0.6,
+          "p50_ms": 0.5,
+          "p95_ms": 1.2,
+          "max_ms": 1.4
+        }
+      },
+      "bm25 (min_sparse=2.0)": {
+        "p@k": 0.2639,
+        "r@k": 0.9722,
+        "mrr": 0.9722,
+        "ndcg@k": 0.958,
+        "empty": 0.0,
+        "latency": {
+          "n": 18,
+          "mean_ms": 0.2,
+          "p50_ms": 0.2,
+          "p95_ms": 0.5,
+          "max_ms": 0.6
+        }
+      },
+      "dense (no threshold)": {
+        "p@k": 0.25,
+        "r@k": 0.9167,
+        "mrr": 0.9444,
+        "ndcg@k": 0.923,
+        "empty": 0.0,
+        "latency": {
+          "n": 18,
+          "mean_ms": 66.7,
+          "p50_ms": 65.8,
+          "p95_ms": 77.8,
+          "max_ms": 78.4
+        }
+      },
+      "dense (min_dense=0.30)": {
+        "p@k": 0.25,
+        "r@k": 0.9167,
+        "mrr": 0.9444,
+        "ndcg@k": 0.923,
+        "empty": 0.0,
+        "latency": {
+          "n": 18,
+          "mean_ms": 1.2,
+          "p50_ms": 1.0,
+          "p95_ms": 1.9,
+          "max_ms": 2.2
+        }
+      },
+      "hybrid RRF (thresholds on)": {
+        "p@k": 0.25,
+        "r@k": 0.9167,
+        "mrr": 0.9444,
+        "ndcg@k": 0.923,
+        "empty": 0.0,
+        "latency": {
+          "n": 18,
+          "mean_ms": 1.1,
+          "p50_ms": 1.0,
+          "p95_ms": 1.4,
+          "max_ms": 1.7
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="MedHelp">
+  <defs>
+    <linearGradient id="bg" x1="8" y1="6" x2="120" y2="122" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2dd4bf"/>
+      <stop offset=".55" stop-color="#6366f1"/>
+      <stop offset="1" stop-color="#a855f7"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".3" cy=".2" r=".9">
+      <stop offset="0" stop-color="#fff" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="128" height="128" rx="36" fill="url(#bg)"/>
+  <rect width="128" height="128" rx="36" fill="url(#glow)"/>
+  <path d="M52 24h24a4 4 0 0 1 4 4v20h20a4 4 0 0 1 4 4v24a4 4 0 0 1-4 4H80v20a4 4 0 0 1-4 4H52a4 4 0 0 1-4-4V80H28a4 4 0 0 1-4-4V52a4 4 0 0 1 4-4h20V28a4 4 0 0 1 4-4z" fill="#fff" fill-opacity=".2"/>
+  <path d="M14 66h25l8-20 14 40 12-30 7 10h34" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="113" cy="66" r="0" fill="#fff"/>
+</svg>

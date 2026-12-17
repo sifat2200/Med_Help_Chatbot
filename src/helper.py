@@ -1,0 +1,389 @@
+"""Document processing and embeddings.
+
+Changes versus the original helper:
+  * PDF pages keep their metadata (source file name + page number) so answers can cite them.
+  * Text is cleaned (hyphenation, repeated headers/footers, page numbers) before chunking.
+  * Chunking is section-aware and sentence-safe (it will not split "0.5 mg", "e.g." or "Dr.").
+  * Exact and near-duplicate chunks are removed.
+  * Uploaded/ingested files are validated (extension, size, %PDF magic bytes).
+  * Heavy libraries (pypdf, sentence-transformers) are imported lazily, so the rest of the
+    code base and the unit tests run without them.
+"""
+from __future__ import annotations
+
+import hashlib
+import re
+from collections import Counter, OrderedDict
+from pathlib import Path
+
+MAX_PDF_MB = 200
+
+# --------------------------------------------------------------------------- #
+# Loading & validation
+# --------------------------------------------------------------------------- #
+def is_valid_pdf(path: str | Path, max_mb: int = MAX_PDF_MB) -> tuple[bool, str]:
+    p = Path(path)
+    if p.suffix.lower() != ".pdf":
+        return False, "not a .pdf file"
+    if not p.is_file() or p.is_symlink():
+        return False, "not a regular file"
+    size = p.stat().st_size
+    if size == 0 or size > max_mb * 1024 * 1024:
+        return False, f"size out of range (max {max_mb} MB)"
+    with open(p, "rb") as fh:
+        if fh.read(5) != b"%PDF-":
+            return False, "missing PDF header"
+    return True, ""
+
+
+def _tesseract_exe() -> str | None:
+    import shutil
+
+    found = shutil.which("tesseract")
+    if found:
+        return found
+    win = Path(r"C:\Program Files\Tesseract-OCR\tesseract.exe")
+    return str(win) if win.is_file() else None
+
+
+def ocr_pdf_pages(path: Path, cache_dir: Path, wanted: list[int], lang: str = "eng", scale: float = 2.2,
+                  log=print) -> dict[int, str]:
+    """OCR the given 1-based page numbers of a scanned PDF (local Tesseract + pypdfium2).
+
+    Results are cached on disk (``cache_dir/<file>.<size>.json``) after every few pages, so an interrupted run
+    resumes where it stopped and later runs cost nothing. Returns ``{page: text}`` (empty string = nothing read).
+    """
+    import json
+    import time
+
+    exe = _tesseract_exe()
+    if exe is None:
+        log(f"[ocr]  {path.name}: Tesseract not found, scanned pages skipped")
+        return {}
+    try:
+        import pypdfium2 as pdfium
+        import pytesseract
+    except ImportError as exc:
+        log(f"[ocr]  {path.name}: missing package ({exc.name}); run: pip install pypdfium2 pytesseract")
+        return {}
+    pytesseract.pytesseract.tesseract_cmd = exe
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    cache_file = cache_dir / f"{path.name}.{path.stat().st_size}.json"
+    cache: dict[str, str] = {}
+    if cache_file.is_file():
+        try:
+            cache = json.loads(cache_file.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            cache = {}
+    todo = [p for p in wanted if str(p) not in cache]
+    if todo:
+        log(f"[ocr]  {path.name}: reading {len(todo)} scanned pages with Tesseract (cached for next time)")
+        pdf = pdfium.PdfDocument(str(path))
+        t0 = time.time()
+        try:
+            for n, pno in enumerate(todo, start=1):
+                try:
+                    img = pdf[pno - 1].render(scale=scale).to_pil().convert("L")
+                    cache[str(pno)] = pytesseract.image_to_string(img, lang=lang, config="--psm 3").strip()
+                except Exception as exc:  # one bad page must not stop the run
+                    cache[str(pno)] = ""
+                    log(f"[ocr]  page {pno}: {type(exc).__name__}")
+                if n % 10 == 0 or n == len(todo):
+                    cache_file.write_text(json.dumps(cache), encoding="utf-8")
+                    rate = (time.time() - t0) / n
+                    log(f"[ocr]  {path.name}: {n}/{len(todo)} pages, ~{rate * (len(todo) - n) / 60:.0f} min left")
+        finally:
+            pdf.close()
+            cache_file.write_text(json.dumps(cache), encoding="utf-8")
+    return {p: cache.get(str(p), "") for p in wanted}
+
+
+def load_pdf(data_dir: str | Path, ocr: bool = True, ocr_lang: str = "eng") -> list[dict]:
+    """Return one dict per page: ``{"text": str, "metadata": {"source": str, "page": int}}``.
+
+    Pages without a text layer (scanned books) are read with OCR when ``ocr`` is true and Tesseract is installed.
+    """
+    from pypdf import PdfReader  # lazy
+
+    pages: list[dict] = []
+    for path in sorted(Path(data_dir).glob("*.pdf")):
+        ok, why = is_valid_pdf(path)
+        if not ok:
+            print(f"[skip] {path.name}: {why}")
+            continue
+        try:
+            reader = PdfReader(str(path))
+            n_pages = len(reader.pages)
+        except Exception as exc:  # corrupt / password-protected / missing crypto library: skip this file, keep going
+            print(f"[skip] {path.name}: cannot open ({type(exc).__name__}: {str(exc)[:90]})")
+            continue
+        doc_pages, with_text = [], 0
+        for i, page in enumerate(reader.pages, start=1):
+            try:
+                text = page.extract_text() or ""
+            except Exception:  # a single bad page must not abort ingestion
+                text = ""
+            with_text += bool(text.strip())
+            doc_pages.append({"text": text, "metadata": {"source": path.name, "page": i}})
+        # mostly-scanned document: OCR the empty pages
+        if ocr and with_text < 0.2 * n_pages:
+            empty = [i for i, p in enumerate(doc_pages, start=1) if not p["text"].strip()]
+            read = ocr_pdf_pages(path, Path(data_dir) / "ocr_cache", empty, ocr_lang)
+            for i, text in read.items():
+                doc_pages[i - 1]["text"] = text
+            with_text = sum(bool(p["text"].strip()) for p in doc_pages)
+        note = "" if with_text else "  <- no extractable text (scanned images?); it will add nothing to the knowledge base"
+        print(f"[ok]   {path.name}: {n_pages} pages, {with_text} with text{note}")
+        pages.extend(doc_pages)
+    return pages
+
+
+# --------------------------------------------------------------------------- #
+# Cleaning
+# --------------------------------------------------------------------------- #
+_PAGE_NUM = re.compile(r"^\s*(page\s+)?\d{1,4}(\s*(of|/)\s*\d{1,4})?\s*$", re.I)
+
+
+def clean_text(text: str) -> str:
+    text = text.replace("\x00", " ").replace("­", "")
+    text = re.sub(r"(\w)-\n(\w)", r"\1\2", text)               # de-hyphenate line breaks
+    lines = [ln.rstrip() for ln in text.splitlines()]
+    lines = [ln for ln in lines if not _PAGE_NUM.match(ln)]
+    text = "\n".join(lines)
+    text = re.sub(r"[ \t]+", " ", text)
+    text = re.sub(r"\n{3,}", "\n\n", text)
+    return text.strip()
+
+
+def strip_repeated_lines(pages: list[dict], min_pages: int = 4, ratio: float = 0.4) -> list[dict]:
+    """Remove running headers/footers: short lines that repeat on many pages of one document."""
+    by_doc: dict[str, list[dict]] = {}
+    for p in pages:
+        by_doc.setdefault(p["metadata"]["source"], []).append(p)
+    out: list[dict] = []
+    for doc_pages in by_doc.values():
+        if len(doc_pages) >= min_pages:
+            counts: Counter = Counter()
+            for p in doc_pages:
+                counts.update({ln.strip() for ln in p["text"].splitlines() if 3 < len(ln.strip()) < 80})
+            repeated = {ln for ln, c in counts.items() if c / len(doc_pages) >= ratio}
+        else:
+            repeated = set()
+        for p in doc_pages:
+            kept = "\n".join(ln for ln in p["text"].splitlines() if ln.strip() not in repeated)
+            out.append({"text": kept, "metadata": dict(p["metadata"])})
+    return out
+
+
+# --------------------------------------------------------------------------- #
+# Section-aware chunking
+# --------------------------------------------------------------------------- #
+_ABBREV = ["e.g.", "i.e.", "dr.", "mr.", "mrs.", "vs.", "fig.", "no.", "approx.", "etc.", "st.", "inc.", "ca."]
+_HEADING = re.compile(r"^(?:[A-Z][A-Z0-9 ,&/()\-]{3,70}|(?:[A-Z][\w'’\-]*\s?){1,8})$")
+
+
+def _is_heading(line: str) -> bool:
+    s = line.strip()
+    if not s or len(s) > 80 or s.endswith((".", ",", ";", ":")) and not s.isupper():
+        return False
+    if len(s.split()) > 9:
+        return False
+    return bool(_HEADING.match(s))
+
+
+def split_sentences(text: str) -> list[str]:
+    protected = text
+    for ab in _ABBREV:
+        protected = re.sub(re.escape(ab), lambda m: m.group(0).replace(".", "․"), protected, flags=re.I)
+    parts = re.split(r"(?<=[.!?])\s+(?=[A-Z0-9\"'(\[])", protected)
+    return [p.replace("․", ".").strip() for p in parts if p.strip()]
+
+
+def _pack(sentences: list[str], size: int, overlap: int) -> list[str]:
+    chunks: list[str] = []
+    cur: list[str] = []
+    cur_len = 0
+    for s in sentences:
+        # hard-split an over-long "sentence" (tables, lists)
+        while len(s) > size:
+            if cur:
+                chunks.append(" ".join(cur))
+                cur, cur_len = [], 0
+            cut = s.rfind(" ", 0, size)
+            cut = cut if cut > size // 2 else size
+            chunks.append(s[:cut].strip())
+            s = s[cut:].strip()
+        if cur_len + len(s) + 1 > size and cur:
+            chunks.append(" ".join(cur))
+            # carry trailing sentences as overlap
+            carry: list[str] = []
+            carried = 0
+            for prev in reversed(cur):
+                if carried + len(prev) > overlap:
+                    break
+                carry.insert(0, prev)
+                carried += len(prev) + 1
+            cur, cur_len = carry, carried
+        cur.append(s)
+        cur_len += len(s) + 1
+    if cur:
+        chunks.append(" ".join(cur))
+    return [c for c in chunks if c.strip()]
+
+
+def split_text(text: str, chunk_size: int = 800, chunk_overlap: int = 120) -> list[tuple[str, str]]:
+    """Return ``[(section_heading, chunk_text), ...]`` for one cleaned page/document."""
+    out: list[tuple[str, str]] = []
+    heading = ""
+    buf: list[str] = []
+
+    def flush() -> None:
+        if not buf:
+            return
+        body = " ".join(" ".join(buf).split())
+        for piece in _pack(split_sentences(body), chunk_size, chunk_overlap):
+            out.append((heading, piece))
+        buf.clear()
+
+    for para in re.split(r"\n\s*\n", text):
+        lines = [ln for ln in para.splitlines() if ln.strip()]
+        if not lines:
+            continue
+        if len(lines) == 1 and _is_heading(lines[0]):
+            flush()
+            heading = lines[0].strip()
+            continue
+        buf.append(" ".join(lines))
+    flush()
+    return out
+
+
+def chunk_documents(pages: list[dict], chunk_size: int = 800, chunk_overlap: int = 120) -> list[dict]:
+    """Pages -> chunks ``{"id", "text", "metadata": {source, page, section}}`` with stable ids."""
+    chunks: list[dict] = []
+    for page in pages:
+        text = clean_text(page["text"])
+        if len(text) < 40:
+            continue
+        for idx, (section, piece) in enumerate(split_text(text, chunk_size, chunk_overlap)):
+            meta = dict(page["metadata"])
+            meta["section"] = section
+            cid = hashlib.sha1(f"{meta.get('source')}|{meta.get('page')}|{idx}|{piece}".encode()).hexdigest()[:20]
+            chunks.append({"id": cid, "text": piece, "metadata": meta})
+    return chunks
+
+
+def text_split(documents: list[dict], chunk_size: int = 800, chunk_overlap: int = 120) -> list[dict]:
+    """Backward-compatible name for the original helper."""
+    return chunk_documents(documents, chunk_size, chunk_overlap)
+
+
+# --------------------------------------------------------------------------- #
+# De-duplication
+# --------------------------------------------------------------------------- #
+def _norm(text: str) -> str:
+    return re.sub(r"[^a-z0-9 ]+", "", text.lower()).strip()
+
+
+def _shingles(text: str, n: int = 5) -> set[str]:
+    w = _norm(text).split()
+    return {" ".join(w[i : i + n]) for i in range(max(1, len(w) - n + 1))}
+
+
+def dedupe_chunks(chunks: list[dict], near_threshold: float = 0.85) -> list[dict]:
+    """Drop exact and near-duplicate chunks (Jaccard on word 5-shingles), keeping the first seen."""
+    seen_exact: set[str] = set()
+    buckets: dict[str, list[set[str]]] = {}
+    kept: list[dict] = []
+    for c in chunks:
+        norm = _norm(c["text"])
+        h = hashlib.md5(norm.encode()).hexdigest()
+        if h in seen_exact:
+            continue
+        sh = _shingles(c["text"])
+        keys = sorted(hashlib.md5(s.encode()).hexdigest()[:8] for s in sh)[:3]
+        duplicate = False
+        for k in keys:
+            for other in buckets.get(k, ()):
+                inter = len(sh & other)
+                if inter and inter / len(sh | other) >= near_threshold:
+                    duplicate = True
+                    break
+            if duplicate:
+                break
+        if duplicate:
+            continue
+        seen_exact.add(h)
+        for k in keys:
+            buckets.setdefault(k, []).append(sh)
+        kept.append(c)
+    return kept
+
+
+def embedding_text(chunk: dict) -> str:
+    """Text actually embedded: section heading gives the passage topical context."""
+    section = (chunk.get("metadata") or {}).get("section") or ""
+    return f"{section}. {chunk['text']}" if section else chunk["text"]
+
+
+# --------------------------------------------------------------------------- #
+# Embeddings
+# --------------------------------------------------------------------------- #
+class Embedder:
+    """sentence-transformers wrapper with query-embedding cache and model-specific prefixes.
+
+    Exposes the LangChain-style ``embed_query`` / ``embed_documents`` methods the
+    original code relied on, so existing callers keep working.
+    """
+
+    def __init__(self, model_name: str = "sentence-transformers/all-MiniLM-L6-v2",
+                 query_prefix: str = "", doc_prefix: str = "", cache_size: int = 512):
+        self.model_name = model_name
+        self.query_prefix = query_prefix
+        self.doc_prefix = doc_prefix
+        self._model = None
+        self._cache: "OrderedDict[str, list[float]]" = OrderedDict()
+        self._cache_size = cache_size
+        self.cache_hits = 0
+
+    @property
+    def model(self):
+        if self._model is None:
+            from sentence_transformers import SentenceTransformer  # lazy: slow import + download
+
+            self._model = SentenceTransformer(self.model_name)
+        return self._model
+
+    def embed_query(self, text: str) -> list[float]:
+        key = text.strip()
+        if key in self._cache:
+            self._cache.move_to_end(key)
+            self.cache_hits += 1
+            return self._cache[key]
+        vec = self.model.encode(self.query_prefix + key, normalize_embeddings=True).tolist()
+        self._cache[key] = vec
+        if len(self._cache) > self._cache_size:
+            self._cache.popitem(last=False)
+        return vec
+
+    def embed_documents(self, texts: list[str], batch_size: int = 64) -> list[list[float]]:
+        return self.model.encode([self.doc_prefix + t for t in texts], batch_size=batch_size,
+                                 normalize_embeddings=True, show_progress_bar=len(texts) > 200).tolist()
+
+
+def download_hugging_face_embeddings(settings=None, prefer_onnx: bool = False):
+    """Same name as the original helper; now settings-aware and cached.
+
+    ``prefer_onnx=True`` (used by the web app) returns the PyTorch-free ONNX version of the same model when it has
+    been exported (``python -m src.onnx_embed``): ~0.9 GB less RAM, identical vectors.
+    """
+    if settings is None:
+        return Embedder()
+    if prefer_onnx and getattr(settings, "embedding_onnx_dir", ""):
+        from .onnx_embed import OnnxEmbedder
+
+        if OnnxEmbedder.available(settings.embedding_onnx_dir, settings.embedding_model):
+            return OnnxEmbedder(settings.embedding_onnx_dir, settings.embedding_model, settings.embedding_query_prefix,
+                                settings.embedding_doc_prefix, settings.embedding_cache_size)
+    return Embedder(settings.embedding_model, settings.embedding_query_prefix,
+                    settings.embedding_doc_prefix, settings.embedding_cache_size)
