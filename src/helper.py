@@ -12,6 +12,7 @@ Changes versus the original helper:
 from __future__ import annotations
 
 import hashlib
+import itertools
 import re
 from collections import Counter, OrderedDict
 from pathlib import Path
@@ -144,8 +145,66 @@ def load_pdf(data_dir: str | Path, ocr: bool = True, ocr_lang: str = "eng") -> l
 _PAGE_NUM = re.compile(r"^\s*(page\s+)?\d{1,4}(\s*(of|/)\s*\d{1,4})?\s*$", re.I)
 
 
+# Typographic ligatures that PDFs store as single characters (U+FB00..FB06) and private-use bullets
+# (Wingdings and similar, U+F000..F0FF). Without this "effect" would not match "e\ufb00ect".
+_LIGATURES = {"\ufb00": "ff", "\ufb01": "fi", "\ufb02": "fl", "\ufb03": "ffi", "\ufb04": "ffl",
+              "\ufb05": "st", "\ufb06": "st"}
+_LIGATURE_TABLE = {**{ord(k): v for k, v in _LIGATURES.items()}, **{c: "\u2022" for c in range(0xF000, 0xF100)}}
+
+# Some PDF fonts have no unicode mapping for ligature glyphs and pypdf returns U+FFFD instead
+# ("Na\ufffdonal", "e\ufffdect"). These are the ligatures such fonts contain; "ti" is by far the most common.
+_BROKEN_LIGATURE_CANDIDATES = ("ti", "fi", "fl", "ff", "ffi", "ffl", "tt", "ft")
+_BROKEN_WORD = re.compile(r"[A-Za-z]*\ufffd[A-Za-z\ufffd]*")
+_BENGALI = re.compile(r"[\u0980-\u09FF]")
+
+
+def repair_broken_ligatures(pages: list[dict]) -> list[dict]:
+    """Replace U+FFFD inside English words by the ligature that makes a word seen elsewhere in the corpus.
+
+    ``Na\ufffdonal`` -> ``National`` because "national" occurs intact in other pages; ``e\ufffdect`` -> ``effect``.
+    A word no candidate can complete falls back to "ti". A lone U+FFFD on an English page was a bullet
+    and becomes "\u2022"; on a Bengali page (a different, garbled-font problem that needs OCR) it is left alone.
+    Returns new page dicts; the input is not modified.
+    """
+    vocab: Counter = Counter()
+    for page in pages:
+        vocab.update(w.lower() for w in re.findall(r"[A-Za-z]{3,}", _expand_ligatures(page["text"])))
+    cache: dict[str, str] = {}
+
+    def fix_word(match: re.Match) -> str:
+        word = match.group(0)
+        if word not in cache:
+            holes = word.count("\ufffd")
+            best, best_score = None, 0
+            if holes <= 3:
+                for combo in itertools.product(_BROKEN_LIGATURE_CANDIDATES, repeat=holes):
+                    cand = word
+                    for lig in combo:
+                        cand = cand.replace("\ufffd", lig, 1)
+                    score = vocab.get(cand.lower(), 0)
+                    if score > best_score:
+                        best, best_score = cand, score
+            cache[word] = best if best is not None else word.replace("\ufffd", "ti")
+        return cache[word]
+
+    out = []
+    for page in pages:
+        text = page["text"]
+        if "\ufffd" in text:
+            bengali = len(_BENGALI.findall(text)) > 0.1 * max(len(text), 1)
+            text = _BROKEN_WORD.sub(lambda m: fix_word(m) if re.search(r"[A-Za-z]", m.group(0)) else m.group(0), text)
+            if not bengali:
+                text = text.replace("\ufffd", "\u2022")
+        out.append({**page, "text": text})
+    return out
+
+
+def _expand_ligatures(text: str) -> str:
+    return text.translate(_LIGATURE_TABLE)
+
+
 def clean_text(text: str) -> str:
-    text = text.replace("\x00", " ").replace("­", "")
+    text = text.translate(_LIGATURE_TABLE).replace("\x00", " ").replace("­", "")
     text = re.sub(r"(\w)-\n(\w)", r"\1\2", text)               # de-hyphenate line breaks
     lines = [ln.rstrip() for ln in text.splitlines()]
     lines = [ln for ln in lines if not _PAGE_NUM.match(ln)]

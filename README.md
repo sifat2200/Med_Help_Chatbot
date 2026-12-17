@@ -35,7 +35,11 @@ when a request is unsafe (emergencies, prescribing, personal dosing, prompt inje
 
 ## 🎬 Demo
 
-**Video:** [docs/media/medhelp-demo.mp4](docs/media/medhelp-demo.mp4) (about 1.5 minutes: theme switch, emergency answer, a sourced answer, and a prescription read through the live camera). The waiting time of the real model is sped up and labelled in the video.
+<p align="center">
+  <img src="docs/media/medhelp-demo.gif" alt="MedHelp demo: asking a question, streaming answer with sources, reading a prescription through the live camera" width="85%">
+</p>
+
+The animation above is a fast preview. **[Watch the full 2-minute video in the browser](https://github.com/sifat2200/Med_Help_Chatbot/blob/main/docs/media/medhelp-demo.mp4)** (theme switch, emergency answer, a sourced answer, and a prescription read through the live camera). The waiting time of the real local model is sped up and labelled in the video.
 
 <p align="center">
   <img src="docs/media/01-home-dark.png" alt="MedHelp home screen, dark theme" width="48%">
@@ -142,7 +146,7 @@ cp .env.example .env                         # Pinecone key is optional
 python store_index.py --no-pinecone          # PDFs -> OCR -> chunks -> data/chunks.jsonl + data/embeddings.npy
 python -m src.onnx_embed                     # optional: PyTorch-free query embeddings (saves ~0.9 GB RAM)
 python app.py                                # http://127.0.0.1:5055   (8080 is often taken on Windows)
-pytest                                       # 239 tests, no model/keys/network needed
+pytest                                       # 247 tests, no model/keys/network needed
 ```
 Docker, production/HTTPS, env-var reference and troubleshooting: **[DEPLOYMENT.md](DEPLOYMENT.md)**.
 Hardware: CPU-only. See *Running on an 8 GB PC* below.
@@ -181,7 +185,7 @@ What made the difference, in order: fitting in RAM (smaller quantisation + 8-bit
 | Frontend UX | Verified in a real browser | Driven with Playwright + Edge: hero, emergency answer, streaming answer with sources, light/dark, 500 px mobile width, camera sheet with a fake camera device, zero console errors. **Not tried on a real phone** (camera needs HTTPS there, or falls back to the phone's camera app) |
 | Logging and monitoring | Completed and verified | Smoke-tested live server; tests for redaction and no-content logging; `/health` 503/200 behaviour tested |
 | Prescription photo reader | Implemented but not fully verified | 54 tests + live-server smoke test with real Tesseract; **synthetic images only** (clean text ~100%, breaks under heavy blur/noise); handwriting, Bangla, brand names and real photos **not measured**; Docker image with Tesseract not built |
-| Unit tests | Completed and verified | 239 passed |
+| Unit tests | Completed and verified | 247 passed |
 | Integration tests | Completed and verified | With fakes (no real Pinecone/Llama) |
 | Medical QA benchmark | Partially implemented | 46-case behaviour set + probes + converters; public datasets **not** downloaded; no clinician review |
 | Docker | Implemented but not fully verified | Files written; **docker build not run** (Docker daemon was not running) |

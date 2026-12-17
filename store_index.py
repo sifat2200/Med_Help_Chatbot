@@ -28,7 +28,7 @@ from dotenv import load_dotenv
 
 from src.config import Settings
 from src.helper import (chunk_documents, dedupe_chunks, download_hugging_face_embeddings, embedding_text, load_pdf,
-                        strip_repeated_lines)
+                        repair_broken_ligatures, strip_repeated_lines)
 from src.retrieval import save_local_embeddings
 
 
@@ -50,6 +50,7 @@ def main(argv: list[str] | None = None) -> int:
     if not pages:
         print(f"No valid PDF pages found in {args.data_dir}/ - add your medical PDFs there first.")
         return 1
+    pages = repair_broken_ligatures(pages)
     pages = strip_repeated_lines(pages)
     chunks = chunk_documents(pages, s.chunk_size, s.chunk_overlap)
     unique = dedupe_chunks(chunks)
