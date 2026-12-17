@@ -36,12 +36,10 @@ when a request is unsafe (emergencies, prescribing, personal dosing, prompt inje
 ## 🎬 Demo
 
 <p align="center">
-  <video src="https://github.com/sifat2200/Med_Help_Chatbot/raw/main/docs/media/medhelp-demo.mp4" poster="https://github.com/sifat2200/Med_Help_Chatbot/raw/main/docs/media/04-answer-with-sources.png" controls muted playsinline width="100%">
-    <img src="docs/media/medhelp-demo.gif" alt="MedHelp demo: asking a question, streaming answer with sources, reading a prescription through the live camera" width="85%">
-  </video>
+  <img src="docs/media/medhelp-demo.gif" alt="MedHelp demo: asking a question, streaming answer with sources, reading a prescription through the live camera" width="85%">
 </p>
 
-Full 1080p video (about 1.5 minutes): theme switch, emergency answer, a sourced answer, and a prescription read through the live camera. The waiting time of the real local model is sped up and labelled in the video. If your browser does not show the player, the file is [docs/media/medhelp-demo.mp4](docs/media/medhelp-demo.mp4) (download) and the fallback animation above is [docs/media/medhelp-demo.gif](docs/media/medhelp-demo.gif).
+The animation above is a small preview (GitHub only plays GIFs inline). The full **1080p video** (about 1.5 minutes: theme switch, emergency answer, a sourced answer, a prescription read through the live camera; the waiting time of the local model is sped up and labelled) is the file [docs/media/medhelp-demo.mp4](docs/media/medhelp-demo.mp4): GitHub cannot play files this large on its own page, so download it with the "Download raw file" button and play it locally.
 
 <p align="center">
   <img src="docs/media/01-home-dark.png" alt="MedHelp home screen, dark theme" width="48%">
