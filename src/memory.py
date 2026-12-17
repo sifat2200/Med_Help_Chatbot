@@ -35,8 +35,9 @@ def is_valid_session_id(sid) -> bool:
 @dataclass
 class Turn:
     role: str      # "user" | "assistant"
-    content: str
+    content: str   # what the model sees (English for translated Bangla chats)
     ts: float
+    display: str | None = None   # what the user sees when the chat is restored (original Bangla), if different
 
 
 class ConversationStore:
@@ -70,6 +71,17 @@ class ConversationStore:
             self._touched[sid] = now
             self._data.move_to_end(sid)
             self._purge_locked(now)  # after insert, so the session cap is never exceeded
+
+    def set_display(self, sid: str, user_text: str, assistant_text: str) -> bool:
+        """Remember the user's original wording and the shown (translated) answer for the last exchange."""
+        if not self.enabled or not is_valid_session_id(sid):
+            return False
+        with self._lock:
+            turns = self._data.get(sid)
+            if not turns or len(turns) < 2 or turns[-2].role != "user" or turns[-1].role != "assistant":
+                return False
+            turns[-2].display, turns[-1].display = user_text, assistant_text
+            return True
 
     def history(self, sid: str) -> list[Turn]:
         if not self.enabled or not is_valid_session_id(sid):

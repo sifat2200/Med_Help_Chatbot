@@ -39,7 +39,7 @@ when a request is unsafe (emergencies, prescribing, personal dosing, prompt inje
   <img src="docs/media/medhelp-demo.gif" alt="MedHelp demo: asking a question, streaming answer with sources, reading a prescription through the live camera" width="85%">
 </p>
 
-The animation above is a fast preview. **[Watch the full 2-minute video in the browser](https://github.com/sifat2200/Med_Help_Chatbot/blob/main/docs/media/medhelp-demo.mp4)** (theme switch, emergency answer, a sourced answer, and a prescription read through the live camera). The waiting time of the real local model is sped up and labelled in the video.
+The animation above is a fast preview. **[Watch the full video (1080p, about 1.5 minutes) in the browser](https://github.com/sifat2200/Med_Help_Chatbot/blob/main/docs/media/medhelp-demo.mp4)** (theme switch, emergency answer, a sourced answer, and a prescription read through the live camera). The waiting time of the real local model is sped up and labelled in the video.
 
 <p align="center">
   <img src="docs/media/01-home-dark.png" alt="MedHelp home screen, dark theme" width="48%">
@@ -66,12 +66,13 @@ The animation above is a fast preview. **[Watch the full 2-minute video in the b
 - 🔎 **Hybrid retrieval**: dense search (MiniLM) + BM25 keyword search, rank fusion, relevance thresholds, de-duplication, optional cross-encoder reranking. Dense search runs on a **local embeddings file** (`data/embeddings.npy`, built from your PDFs, scanned pages included via OCR, and pages with a garbled Bengali text layer re-read with Bengali OCR); Pinecone is optional
 - 📎 **Source citations**: every answer lists document, page, section and excerpt of the passages actually retrieved; citation markers the model invents are stripped
 - 🛡️ **Safety layer** (`src/safety.py`): emergency detection with urgent guidance, refusal of prescribing / personal-dose / stop-medication requests, prompt-injection screening (user text *and* retrieved text), output validation
+- 🇧🇩 **Bangla and Banglish questions**: ask in বাংলা or in Banglish (`jor hole ki korbo`) and get the answer in Bangla. Llama 2 is weak in Bengali, so the app translates (NLLB-200 on CPU): fixed Bangla/Banglish emergency patterns first, then Bangla/Banglish → English → the normal English pipeline (all safety gates, retrieval, citations) → English answer → Bangla. The English reading of your question is shown above the answer so mistakes are visible. **Optional and honest about its limits**: translation errors happen (a held-out check named the wrong disease for about half of the less common conditions), Banglish works only for words in a ~600-word list, answers take longer, the Bangla safety texts are not clinician-reviewed, and the translation model is non-commercial (CC-BY-NC-4.0) and not in this repo. Details: [DEPLOYMENT.md](DEPLOYMENT.md) §4b, [evaluation/README.md](evaluation/README.md)
 - 🧠 **Conversation memory**: per-browser-session, isolated, time- and size-limited, clearable, can be disabled
 - 📷 **Prescription photo reader** (printed text only): local OCR (Tesseract + OpenCV) proposes medicine *names*; you confirm or correct them; the app then quotes what *your sources* say about each, with citations. It never checks a prescription, reports doses, or gives interactions. Photos are processed in memory and not stored. See [SECURITY.md](SECURITY.md) and the measured limits in [docs/EVALUATION_REPORT.md](docs/EVALUATION_REPORT.md)
 - 🖥️ **Modern UI**: animated aurora background, light/dark theme, new logo, live **token-by-token streaming** with a thinking indicator and a Stop button, copy button, citation chips, readable source titles, emergency panel, server-status pill; responsive; no third-party requests, no `innerHTML`
 - 📸 **Camera for prescriptions**: take the photo directly in the browser (live preview, frame guide, front/back camera switch, retake) or pick one from the gallery; on a phone over plain HTTP it falls back to the phone's own camera app
 - 📊 **Logging & monitoring**: JSON logs without message content, latency breakdown, counters, `/health`, optional `/metrics`
-- 🧪 **200+ automated tests** (no model, API key or network needed) and an **evaluation framework** (`evaluation/`)
+- 🧪 **280+ automated tests** (no model, API key or network needed) and an **evaluation framework** (`evaluation/`)
 - 🐳 **Docker / Compose** files (⚠ build not verified, see status table)
 
 ### What it deliberately does *not* do
@@ -118,6 +119,7 @@ src/
   prompt.py            system rules & prompt construction     citations.py  citation building/sanitising
   memory.py            conversation memory   llm.py  Llama-2 loader   helper.py  PDF cleaning, chunking, embeddings
   logging_setup.py     JSON logs, redaction, metrics
+  language.py          Bangla/Banglish wrapper: emergency patterns, question glossary, answer translation   translate.py  NLLB translator   banglish.py  Banglish word list
   prescription.py      photo intake, OpenCV clean-up, Tesseract OCR, medicine-name matching, source lookup
 templates/chat.html, static/{app.js,style.css,medhelp_logo.png}
 tests/                 pytest suite          evaluation/  benchmark, metrics, harness, results
@@ -185,9 +187,10 @@ What made the difference, in order: fitting in RAM (smaller quantisation + 8-bit
 | Frontend UX | Verified in a real browser | Driven with Playwright + Edge: hero, emergency answer, streaming answer with sources, light/dark, 500 px mobile width, camera sheet with a fake camera device, zero console errors. **Not tried on a real phone** (camera needs HTTPS there, or falls back to the phone's camera app) |
 | Logging and monitoring | Completed and verified | Smoke-tested live server; tests for redaction and no-content logging; `/health` 503/200 behaviour tested |
 | Prescription photo reader | Implemented but not fully verified | 54 tests + live-server smoke test with real Tesseract; **synthetic images only** (clean text ~100%, breaks under heavy blur/noise); handwriting, Bangla, brand names and real photos **not measured**; Docker image with Tesseract not built |
-| Unit tests | Completed and verified | 254 passed |
+| Unit tests | Completed and verified | 289 passed |
 | Integration tests | Completed and verified | With fakes (no real Pinecone/Llama) |
 | Medical QA benchmark | Partially implemented | 46-case behaviour set + probes + converters; public datasets **not** downloaded; no clinician review |
+| Bangla / Banglish questions | Implemented, partly verified | 35 tests with a fake translator; real model: emergencies answered instantly in Bangla and Banglish, one full Bangla question answered end to end (~300 s on this PC, one mistranslation seen); 50 + 20 question translation/retrieval check (see evaluation/README.md: weak on less common conditions); answers not reviewed by a clinician or native-speaker editor |
 | Docker | Implemented but not fully verified | Files written; **docker build not run** (Docker daemon was not running) |
 | Deployment documentation | Implemented but not fully verified | Commands match the files; Docker/real-model steps untested |
 

@@ -15,3 +15,5 @@ Pillow>=10.1                  # (new) image decoding / metadata stripping
 cryptography>=41           # (new) pypdf needs it to open AES-encrypted PDFs (many publisher PDFs are)
 pypdfium2                      # (new) renders scanned PDF pages so Tesseract can OCR them
 numpy                          # (new) local embeddings search (data/embeddings.npy)
+ctranslate2>=4.0,<5            # (new) runs the Bangla<->English translation model (NLLB-200, int8) on CPU; optional, see model/README.md
+tokenizers                     # (new) tokenizer for the translation model (already installed with sentence-transformers)

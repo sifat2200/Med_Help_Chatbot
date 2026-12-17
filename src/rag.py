@@ -61,12 +61,15 @@ class ChatResult:
     urgent_footer: bool = False
     emergency_category: str = ""
     timings_ms: dict = field(default_factory=dict)
+    language: str = "en"              # "bn" when the answer was translated for a Bangla/Banglish question
+    understood: str = ""              # the English question we answered (shown for Banglish so mistakes are visible)
 
     def to_dict(self) -> dict:
         return {
             "answer": self.answer, "status": self.status, "citations": self.citations,
             "low_confidence": self.low_confidence, "urgent_footer": self.urgent_footer, "emergency": self.status == "emergency",
             "emergency_category": self.emergency_category or None, "timings_ms": self.timings_ms,
+            "language": self.language, "understood": self.understood or None,
         }
 
 

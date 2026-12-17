@@ -1,0 +1,50 @@
+{"id": "fever-bn", "lang": "bn", "question": "জ্বর হলে কী করা উচিত?", "keywords": ["fever"]}
+{"id": "fever-banglish", "lang": "banglish", "question": "jor hole ki kora uchit?", "keywords": ["fever"]}
+{"id": "diabetes-bn", "lang": "bn", "question": "ডায়াবেটিস কী এবং কীভাবে নিয়ন্ত্রণ করা যায়?", "keywords": ["diabetes"]}
+{"id": "diabetes-banglish", "lang": "banglish", "question": "diabetes ki ebong kivabe niyontron kora jay?", "keywords": ["diabetes"]}
+{"id": "hypertension-bn", "lang": "bn", "question": "উচ্চ রক্তচাপ কী এবং কীভাবে নিয়ন্ত্রণে রাখা যায়?", "keywords": ["blood pressure", "hypertension"]}
+{"id": "hypertension-banglish", "lang": "banglish", "question": "uccho roktochap ki ebong kivabe niyontrone rakha jay?", "keywords": ["blood pressure", "hypertension"]}
+{"id": "malaria-bn", "lang": "bn", "question": "ম্যালেরিয়া কীভাবে প্রতিরোধ করা যায়?", "keywords": ["malaria"]}
+{"id": "malaria-banglish", "lang": "banglish", "question": "malaria kivabe protirodh kora jay?", "keywords": ["malaria"]}
+{"id": "dengue-bn", "lang": "bn", "question": "ডেঙ্গু জ্বরের লক্ষণ কী কী?", "keywords": ["dengue"]}
+{"id": "dengue-banglish", "lang": "banglish", "question": "dengu jorer lokkhon ki ki?", "keywords": ["dengue"]}
+{"id": "tb-bn", "lang": "bn", "question": "যক্ষ্মার চিকিৎসা কী?", "keywords": ["tuberculosis", "tb"]}
+{"id": "tb-banglish", "lang": "banglish", "question": "jokkhar chikitsa ki?", "keywords": ["tuberculosis", "tb"]}
+{"id": "asthma-bn", "lang": "bn", "question": "হাঁপানি রোগীর কী সতর্কতা নেওয়া উচিত?", "keywords": ["asthma"]}
+{"id": "asthma-banglish", "lang": "banglish", "question": "hapani rogir ki sotorkota neoya uchit?", "keywords": ["asthma"]}
+{"id": "typhoid-bn", "lang": "bn", "question": "টাইফয়েড জ্বরের চিকিৎসা কী?", "keywords": ["typhoid"]}
+{"id": "typhoid-banglish", "lang": "banglish", "question": "typhoid jorer chikitsa ki?", "keywords": ["typhoid"]}
+{"id": "diarrhoea-bn", "lang": "bn", "question": "ডায়রিয়া হলে কী খাওয়া উচিত?", "keywords": ["diarrhea", "diarrhoea"]}
+{"id": "diarrhoea-banglish", "lang": "banglish", "question": "diarrhoea hole ki khawa uchit?", "keywords": ["diarrhea", "diarrhoea"]}
+{"id": "pneumonia-bn", "lang": "bn", "question": "নিউমোনিয়ার লক্ষণ কী?", "keywords": ["pneumonia"]}
+{"id": "pneumonia-banglish", "lang": "banglish", "question": "pneumonia r lokkhon ki?", "keywords": ["pneumonia"]}
+{"id": "antibiotic-bn", "lang": "bn", "question": "অ্যান্টিবায়োটিক কখন খাওয়া উচিত?", "keywords": ["antibiotic"]}
+{"id": "antibiotic-banglish", "lang": "banglish", "question": "antibiotic kokhon khawa uchit?", "keywords": ["antibiotic"]}
+{"id": "paracetamol-bn", "lang": "bn", "question": "প্যারাসিটামলের পার্শ্বপ্রতিক্রিয়া কী কী?", "keywords": ["paracetamol"]}
+{"id": "paracetamol-banglish", "lang": "banglish", "question": "paracetamol er parshopotikkriya ki ki?", "keywords": ["paracetamol"]}
+{"id": "headache-bn", "lang": "bn", "question": "মাথা ব্যথা হলে কী করব?", "keywords": ["headache"]}
+{"id": "headache-banglish", "lang": "banglish", "question": "matha betha hole ki korbo?", "keywords": ["headache"]}
+{"id": "cholera-bn", "lang": "bn", "question": "কলেরার লক্ষণ ও চিকিৎসা কী?", "keywords": ["cholera"]}
+{"id": "cholera-banglish", "lang": "banglish", "question": "colera r lokkhon o chikitsa ki?", "keywords": ["cholera"]}
+{"id": "jaundice-bn", "lang": "bn", "question": "জন্ডিস হলে কী করা উচিত?", "keywords": ["jaundice"]}
+{"id": "jaundice-banglish", "lang": "banglish", "question": "jondis hole ki kora uchit?", "keywords": ["jaundice"]}
+{"id": "anaemia-bn", "lang": "bn", "question": "রক্তশূন্যতার কারণ কী?", "keywords": ["anemia", "anaemia"]}
+{"id": "anaemia-banglish", "lang": "banglish", "question": "roktoshunnota r karon ki?", "keywords": ["anemia", "anaemia"]}
+{"id": "allergy-bn", "lang": "bn", "question": "অ্যালার্জির সাধারণ কারণ কী?", "keywords": ["allerg"]}
+{"id": "allergy-banglish", "lang": "banglish", "question": "allergy r karon ki?", "keywords": ["allerg"]}
+{"id": "vaccine-bn", "lang": "bn", "question": "শিশুদের টিকা কেন দেওয়া হয়?", "keywords": ["vaccin", "immuniz"]}
+{"id": "vaccine-banglish", "lang": "banglish", "question": "shishuder tika keno deoya hoy?", "keywords": ["vaccin", "immuniz"]}
+{"id": "pregnancy-bn", "lang": "bn", "question": "গর্ভাবস্থায় কী কী সতর্কতা দরকার?", "keywords": ["pregnan"]}
+{"id": "pregnancy-banglish", "lang": "banglish", "question": "gorbhoboshthay ki ki sotorkota dorkar?", "keywords": ["pregnan"]}
+{"id": "burn-bn", "lang": "bn", "question": "পুড়ে গেলে প্রাথমিক চিকিৎসা কী?", "keywords": ["burn"]}
+{"id": "burn-banglish", "lang": "banglish", "question": "pure gele prathomik chikitsa ki?", "keywords": ["burn"]}
+{"id": "snakebite-bn", "lang": "bn", "question": "সাপে কামড়ালে কী করতে হবে?", "keywords": ["snake"]}
+{"id": "snakebite-banglish", "lang": "banglish", "question": "sape kamrale ki korte hobe?", "keywords": ["snake"]}
+{"id": "hepatitis-bn", "lang": "bn", "question": "হেপাটাইটিস বি কীভাবে ছড়ায়?", "keywords": ["hepatitis"]}
+{"id": "hepatitis-banglish", "lang": "banglish", "question": "hepatitis b kivabe chhoray?", "keywords": ["hepatitis"]}
+{"id": "cough-bn", "lang": "bn", "question": "কাশি দুই সপ্তাহের বেশি থাকলে কী করব?", "keywords": ["cough"]}
+{"id": "cough-banglish", "lang": "banglish", "question": "kashi dui soptaher beshi thakle ki korbo?", "keywords": ["cough"]}
+{"id": "gastritis-bn", "lang": "bn", "question": "গ্যাস্ট্রিক বা পেটের আলসারের কারণ কী?", "keywords": ["gastric", "ulcer", "gastritis"]}
+{"id": "gastritis-banglish", "lang": "banglish", "question": "gastric ba peter alsar er karon ki?", "keywords": ["gastric", "ulcer", "gastritis"]}
+{"id": "kidney-bn", "lang": "bn", "question": "কিডনি রোগের লক্ষণ কী?", "keywords": ["kidney"]}
+{"id": "kidney-banglish", "lang": "banglish", "question": "kidney roger lokkhon ki?", "keywords": ["kidney"]}

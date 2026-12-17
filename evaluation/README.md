@@ -33,5 +33,22 @@ python -m evaluation.run_retrieval_eval --pdf-dir data --qrels evaluation/datase
 ```
 Use the winning chunk size / embedding model / thresholds in `.env`. If you change the embedding model, change `EMBEDDING_DIM` and re-run `store_index.py --reset` (new index recommended).
 
+## Bangla / Banglish front end
+`python -m evaluation.run_bangla_eval [--data evaluation/datasets/bangla_questions_heldout.jsonl]` needs the translation model, no Llama.
+It checks, for each Bangla or Banglish question: routed to the Bangla path, key medical term present in the English translation, key term present in the
+top-3 BM25 passages for that English question. It does **not** judge the final answer text. Results are kept in `results/bangla_eval_*.json`.
+
+| Run | Set | Bangla: term in translation / in top-3 passages | Banglish: same |
+|---|---|---|---|
+| baseline (no glossary, shorter word list) | 25 + 25 questions | 84% / 80% | 64% / 64% (92% routed correctly) |
+| after glossary + word-list additions | same 25 + 25 | 100% / 96% | 100% / 96% |
+| **held-out** (10 topics not used for tuning), before the glossary was widened | 10 + 10 | **50% / 40%** | **40% / 40%** |
+
+Read the middle row with care: the glossary and word list were extended after looking at the misses of this very set, so it is optimistic.
+The held-out row is the honest estimate: for less common conditions the translator often names a **different** disease
+(measured: constipation became "leprosy", epilepsy became "measles", scabies became "squirrel"). The glossary was widened afterwards with those and
+other common conditions, but the held-out set was not re-scored (it is no longer held out). This is why every Bangla/Banglish answer shows the
+English reading of the question, and why a clinician or Bangla-speaking reviewer must check the output before real use.
+
 ## Limitations
 Small hand-written cases, no clinical review, page-level relevance only, synthetic fixture. Automated scores are not clinical safety evidence.

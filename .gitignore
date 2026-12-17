@@ -92,3 +92,4 @@ model/embedder-onnx/
 HANDOFF.md
 docs/media/*.webm
 data/tessdata/
+model/translate-nllb/

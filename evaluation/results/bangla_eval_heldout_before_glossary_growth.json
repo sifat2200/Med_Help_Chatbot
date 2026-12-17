@@ -1,0 +1,179 @@
+{
+ "summary": {
+  "bn": {
+   "n": 10,
+   "routed_correctly": 1.0,
+   "key_term_in_translation": 0.5,
+   "key_term_in_top3_passages": 0.4
+  },
+  "banglish": {
+   "n": 10,
+   "routed_correctly": 1.0,
+   "key_term_in_translation": 0.4,
+   "key_term_in_top3_passages": 0.4
+  }
+ },
+ "seconds": 11.3,
+ "rows": [
+  {
+   "id": "measles-bn",
+   "lang": "bn",
+   "detected": "bn",
+   "english": "What should we do?",
+   "term_in_translation": false,
+   "term_in_top3_passages": false
+  },
+  {
+   "id": "measles-banglish",
+   "lang": "banglish",
+   "detected": "banglish",
+   "english": "What should you do with ham?",
+   "term_in_translation": false,
+   "term_in_top3_passages": false
+  },
+  {
+   "id": "chickenpox-bn",
+   "lang": "bn",
+   "detected": "bn",
+   "english": "How does spring spread?",
+   "term_in_translation": false,
+   "term_in_top3_passages": false
+  },
+  {
+   "id": "chickenpox-banglish",
+   "lang": "banglish",
+   "detected": "banglish",
+   "english": "How does jolboshonto spread?",
+   "term_in_translation": false,
+   "term_in_top3_passages": false
+  },
+  {
+   "id": "constipation-bn",
+   "lang": "bn",
+   "detected": "bn",
+   "english": "What can I eat if I have leprosy?",
+   "term_in_translation": false,
+   "term_in_top3_passages": false
+  },
+  {
+   "id": "constipation-banglish",
+   "lang": "banglish",
+   "detected": "banglish",
+   "english": "What can I eat if I have leprosy?",
+   "term_in_translation": false,
+   "term_in_top3_passages": false
+  },
+  {
+   "id": "migraine-bn",
+   "lang": "bn",
+   "detected": "bn",
+   "english": "What can I do to ease my migraine?",
+   "term_in_translation": true,
+   "term_in_top3_passages": true
+  },
+  {
+   "id": "migraine-banglish",
+   "lang": "banglish",
+   "detected": "banglish",
+   "english": "What can I do to alleviate migraine pain?",
+   "term_in_translation": true,
+   "term_in_top3_passages": true
+  },
+  {
+   "id": "arthritis-bn",
+   "lang": "bn",
+   "detected": "bn",
+   "english": "What are the symptoms of arthritis?",
+   "term_in_translation": true,
+   "term_in_top3_passages": true
+  },
+  {
+   "id": "arthritis-banglish",
+   "lang": "banglish",
+   "detected": "banglish",
+   "english": "What are the symptoms of arthritis?",
+   "term_in_translation": true,
+   "term_in_top3_passages": true
+  },
+  {
+   "id": "thyroid-bn",
+   "lang": "bn",
+   "detected": "bn",
+   "english": "What are the symptoms of thyroid problems?",
+   "term_in_translation": true,
+   "term_in_top3_passages": true
+  },
+  {
+   "id": "thyroid-banglish",
+   "lang": "banglish",
+   "detected": "banglish",
+   "english": "What are the symptoms of thyroid problems?",
+   "term_in_translation": true,
+   "term_in_top3_passages": true
+  },
+  {
+   "id": "cholesterol-bn",
+   "lang": "bn",
+   "detected": "bn",
+   "english": "What should I do if my cholesterol is high?",
+   "term_in_translation": true,
+   "term_in_top3_passages": true
+  },
+  {
+   "id": "cholesterol-banglish",
+   "lang": "banglish",
+   "detected": "banglish",
+   "english": "What should I do if I have high cholesterol?",
+   "term_in_translation": true,
+   "term_in_top3_passages": true
+  },
+  {
+   "id": "epilepsy-bn",
+   "lang": "bn",
+   "detected": "bn",
+   "english": "What is the cure for measles?",
+   "term_in_translation": false,
+   "term_in_top3_passages": false
+  },
+  {
+   "id": "epilepsy-banglish",
+   "lang": "banglish",
+   "detected": "banglish",
+   "english": "What is the treatment for mrigi patients?",
+   "term_in_translation": false,
+   "term_in_top3_passages": false
+  },
+  {
+   "id": "scabies-bn",
+   "lang": "bn",
+   "detected": "bn",
+   "english": "How does a squirrel work?",
+   "term_in_translation": false,
+   "term_in_top3_passages": false
+  },
+  {
+   "id": "scabies-banglish",
+   "lang": "banglish",
+   "detected": "banglish",
+   "english": "How does khoshpachra work?",
+   "term_in_translation": false,
+   "term_in_top3_passages": false
+  },
+  {
+   "id": "worm-bn",
+   "lang": "bn",
+   "detected": "bn",
+   "english": "When do children need to be vaccinated against worms?",
+   "term_in_translation": true,
+   "term_in_top3_passages": false
+  },
+  {
+   "id": "worm-banglish",
+   "lang": "banglish",
+   "detected": "banglish",
+   "english": "When should children be given Krimir medication?",
+   "term_in_translation": false,
+   "term_in_top3_passages": false
+  }
+ ]
+}

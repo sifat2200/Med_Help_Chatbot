@@ -161,6 +161,7 @@ textarea:focus-visible, .rx-add input:focus-visible, .rx-item input:focus-visibl
 .msg.user .time { color: rgba(255, 255, 255, .7); }
 .cite { display: inline-grid; place-items: center; min-width: 1.35em; height: 1.35em; padding: 0 .3em; margin: 0 1px; font-size: .68em; font-weight: 700; color: #fff; background: var(--grad); border-radius: 999px; vertical-align: .25em; }
 .tag { margin-top: 8px; font-size: .75rem; color: var(--warn); }
+.understood { margin-bottom: 8px; padding: 6px 10px; font-size: .78rem; color: var(--muted, #8a93a6); border-left: 3px solid var(--accent, #4aa3ff); background: rgba(127,127,127,.08); border-radius: 6px; }
 .bubble-tools { position: absolute; right: 10px; top: 8px; display: flex; gap: 4px; opacity: 0; transition: opacity .2s; }
 .msg:hover .bubble-tools, .bubble-tools:focus-within { opacity: 1; }
 .mini { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 9px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); cursor: pointer; }

@@ -55,6 +55,10 @@ class Settings:
     embedding_query_prefix: str = ""     # e5: "query: "   bge: "Represent this sentence for searching relevant passages: "
     embedding_doc_prefix: str = ""       # e5: "passage: "
     embedding_cache_size: int = 512
+    translate_enabled: bool = True                    # answer Bangla / Banglish questions (needs model/translate-nllb)
+    translate_model_dir: str = "model/translate-nllb"  # NLLB-200 600M, CTranslate2 int8 (CC-BY-NC-4.0)
+    translate_threads: int = 4
+    translate_idle_seconds: int = 300                  # unload the translator after this many idle seconds (frees ~0.7 GB)
     embedding_onnx_dir: str = "model/embedder-onnx"   # PyTorch-free query embeddings when exported; empty = always use torch
 
     # --- chunking ---------------------------------------------------------
@@ -130,6 +134,10 @@ class Settings:
             embedding_doc_prefix=g("EMBEDDING_DOC_PREFIX", d.embedding_doc_prefix),
             embedding_cache_size=_int("EMBEDDING_CACHE_SIZE", d.embedding_cache_size),
             embedding_onnx_dir=g("EMBEDDING_ONNX_DIR", d.embedding_onnx_dir),
+            translate_enabled=_bool("TRANSLATE_ENABLED", d.translate_enabled),
+            translate_model_dir=g("TRANSLATE_MODEL_DIR", d.translate_model_dir),
+            translate_threads=_int("TRANSLATE_THREADS", d.translate_threads),
+            translate_idle_seconds=_int("TRANSLATE_IDLE_SECONDS", d.translate_idle_seconds),
             chunk_size=_int("CHUNK_SIZE", d.chunk_size),
             chunk_overlap=_int("CHUNK_OVERLAP", d.chunk_overlap),
             local_chunks_path=g("LOCAL_CHUNKS_PATH", d.local_chunks_path),

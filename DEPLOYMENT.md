@@ -85,7 +85,25 @@ All are documented in `.env.example`. The important ones:
 | `MODEL_PATH`, `TEMPERATURE`, `MAX_NEW_TOKENS`, `CONTEXT_LENGTH`, `LLM_THREADS` | model behaviour/performance |
 | `MEMORY_BACKEND`, `MEMORY_MAX_TURNS`, `MEMORY_TTL_SECONDS` | conversation memory (`none` disables) |
 | `PRESCRIPTION_ENABLED`, `TESSERACT_CMD`, `OCR_LANGS`, `MAX_IMAGE_BYTES`, `SCAN_RATE_LIMIT_PER_MINUTE`, `LEXICON_PATH` | prescription photo reader (§3b); set `PRESCRIPTION_ENABLED=false` to remove the endpoints |
+| `TRANSLATE_ENABLED`, `TRANSLATE_MODEL_DIR`, `TRANSLATE_THREADS`, `TRANSLATE_IDLE_SECONDS` | Bangla / Banglish questions (§4b); the translator is unloaded after the idle time to free about 0.7 GB RAM |
 | `HOST`, `PORT`, `FLASK_DEBUG`, `SECURE_COOKIES`, `TRUST_PROXY`, `METRICS_TOKEN`, `RATE_LIMIT_PER_MINUTE` | server/security |
+
+## 4b. Bangla and Banglish questions (optional)
+The chatbot understands questions written in Bangla script (`জ্বর হলে কী করব?`) and in Banglish (`jor hole ki korbo`) and answers in Bangla.
+Llama 2 is weak in Bengali, so the app translates instead of asking the model to read Bangla:
+
+1. Fixed Bangla/Banglish emergency patterns run on the original text first (no translation, no model: instant answer with 999).
+2. Banglish is converted to Bangla script with a word list (`src/banglish.py`), then the question is translated to English (NLLB-200, `src/translate.py`).
+3. The normal English pipeline runs unchanged: all safety gates, retrieval, citations, validation.
+4. The answer is translated back sentence by sentence (`src/language.py`). Numbers must survive unchanged (otherwise the English sentence is kept),
+   key medical terms are checked, citation markers `[1]` are kept, and the fixed safety messages are replaced by hand-written Bangla texts.
+
+Setup: download the translation model into `model/translate-nllb/` (see `model/README.md`; **CC-BY-NC-4.0, non-commercial, not in the repo**),
+`pip install ctranslate2`. `/health` reports `bangla_translation: ready|unavailable`.
+
+Limits (be honest with users): translation can be wrong (one real example: "clear broths" came back as "clean stove"); Banglish only works for the words in the
+list (about 600) and unknown words stay unconverted; for Banglish the English reading of the question is shown above the answer so mistakes are visible;
+answers take 10-50 s longer and about 0.7 GB more RAM while the translator is loaded; the Bangla safety texts are hand-written and **have not been reviewed by a clinician or a native-speaker editor**.
 
 ## 5. Run locally
 

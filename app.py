@@ -105,6 +105,13 @@ def build_pipeline(settings: Settings, logger: logging.Logger, metrics: Metrics,
         "generator": generator, "pinecone_index": pinecone_index, "sparse_chunks": len(sparse),
         "dense_backend": dense_backend,
     }
+    if settings.translate_enabled:  # Bangla / Banglish questions: translate -> English pipeline -> translate back
+        from src.language import MultilingualPipeline
+        from src.translate import Translator
+
+        translator = Translator(settings.translate_model_dir, settings.translate_threads, settings.translate_idle_seconds)
+        pipeline = MultilingualPipeline(pipeline, translator)
+        log_event(logger, "bangla_support", translator=pipeline.translator_state())
     return pipeline
 
 
@@ -299,7 +306,7 @@ def create_app(pipeline=None, settings: Settings | None = None, scanner=None) ->
     @app.get("/api/history")
     def api_history():
         sid, is_new = get_sid()
-        turns = [{"role": t.role, "content": t.content} for t in memory.history(sid)]
+        turns = [{"role": t.role, "content": t.display or t.content} for t in memory.history(sid)]
         return with_cookie(make_response(jsonify(history=turns, memory_enabled=memory.enabled)), sid, is_new)
 
     @app.post("/api/clear")
@@ -384,6 +391,8 @@ def create_app(pipeline=None, settings: Settings | None = None, scanner=None) ->
         if scanner is not None:
             info["prescription_reader"] = "ready" if scanner.available() else "unavailable"
         ready = True
+        if hasattr(pipeline, "translator_state"):
+            info["bangla_translation"] = pipeline.translator_state()
         if comps:
             gen = comps["generator"]
             info["model_file_present"] = gen.model_file_present()

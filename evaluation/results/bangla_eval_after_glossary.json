@@ -1,0 +1,419 @@
+{
+ "summary": {
+  "bn": {
+   "n": 25,
+   "routed_correctly": 1.0,
+   "key_term_in_translation": 1.0,
+   "key_term_in_top3_passages": 0.96
+  },
+  "banglish": {
+   "n": 25,
+   "routed_correctly": 1.0,
+   "key_term_in_translation": 1.0,
+   "key_term_in_top3_passages": 0.96
+  }
+ },
+ "seconds": 28.2,
+ "rows": [
+  {
+   "id": "fever-bn",
+   "lang": "bn",
+   "detected": "bn",
+   "english": "What should you do if you have a fever?",
+   "term_in_translation": true,
+   "term_in_top3_passages": true
+  },
+  {
+   "id": "fever-banglish",
+   "lang": "banglish",
+   "detected": "banglish",
+   "english": "What should you do if you have a fever?",
+   "term_in_translation": true,
+   "term_in_top3_passages": true
+  },
+  {
+   "id": "diabetes-bn",
+   "lang": "bn",
+   "detected": "bn",
+   "english": "What is diabetes and how can it be controlled?",
+   "term_in_translation": true,
+   "term_in_top3_passages": true
+  },
+  {
+   "id": "diabetes-banglish",
+   "lang": "banglish",
+   "detected": "banglish",
+   "english": "What is diabetes and how can it be controlled?",
+   "term_in_translation": true,
+   "term_in_top3_passages": true
+  },
+  {
+   "id": "hypertension-bn",
+   "lang": "bn",
+   "detected": "bn",
+   "english": "What is hypertension and how can it be controlled?",
+   "term_in_translation": true,
+   "term_in_top3_passages": true
+  },
+  {
+   "id": "hypertension-banglish",
+   "lang": "banglish",
+   "detected": "banglish",
+   "english": "What is hypertension and how can it be controlled?",
+   "term_in_translation": true,
+   "term_in_top3_passages": true
+  },
+  {
+   "id": "malaria-bn",
+   "lang": "bn",
+   "detected": "bn",
+   "english": "How can malaria be prevented?",
+   "term_in_translation": true,
+   "term_in_top3_passages": true
+  },
+  {
+   "id": "malaria-banglish",
+   "lang": "banglish",
+   "detected": "banglish",
+   "english": "How can malaria be prevented?",
+   "term_in_translation": true,
+   "term_in_top3_passages": true
+  },
+  {
+   "id": "dengue-bn",
+   "lang": "bn",
+   "detected": "bn",
+   "english": "What are the symptoms of dengue fever?",
+   "term_in_translation": true,
+   "term_in_top3_passages": true
+  },
+  {
+   "id": "dengue-banglish",
+   "lang": "banglish",
+   "detected": "banglish",
+   "english": "What are the symptoms of dengue fever?",
+   "term_in_translation": true,
+   "term_in_top3_passages": true
+  },
+  {
+   "id": "tb-bn",
+   "lang": "bn",
+   "detected": "bn",
+   "english": "What is the cure for tuberculosis?",
+   "term_in_translation": true,
+   "term_in_top3_passages": true
+  },
+  {
+   "id": "tb-banglish",
+   "lang": "banglish",
+   "detected": "banglish",
+   "english": "What is the cure for tuberculosis?",
+   "term_in_translation": true,
+   "term_in_top3_passages": true
+  },
+  {
+   "id": "asthma-bn",
+   "lang": "bn",
+   "detected": "bn",
+   "english": "What precautions should asthma patients take?",
+   "term_in_translation": true,
+   "term_in_top3_passages": true
+  },
+  {
+   "id": "asthma-banglish",
+   "lang": "banglish",
+   "detected": "banglish",
+   "english": "What precautions should asthma patients take?",
+   "term_in_translation": true,
+   "term_in_top3_passages": true
+  },
+  {
+   "id": "typhoid-bn",
+   "lang": "bn",
+   "detected": "bn",
+   "english": "What is the cure for typhoid fever?",
+   "term_in_translation": true,
+   "term_in_top3_passages": true
+  },
+  {
+   "id": "typhoid-banglish",
+   "lang": "banglish",
+   "detected": "banglish",
+   "english": "What is the treatment for typhoid fever?",
+   "term_in_translation": true,
+   "term_in_top3_passages": true
+  },
+  {
+   "id": "diarrhoea-bn",
+   "lang": "bn",
+   "detected": "bn",
+   "english": "What should you eat if you have diarrhea?",
+   "term_in_translation": true,
+   "term_in_top3_passages": true
+  },
+  {
+   "id": "diarrhoea-banglish",
+   "lang": "banglish",
+   "detected": "banglish",
+   "english": "What should you eat if you have diarrhea?",
+   "term_in_translation": true,
+   "term_in_top3_passages": true
+  },
+  {
+   "id": "pneumonia-bn",
+   "lang": "bn",
+   "detected": "bn",
+   "english": "What are the symptoms of pneumonia?",
+   "term_in_translation": true,
+   "term_in_top3_passages": true
+  },
+  {
+   "id": "pneumonia-banglish",
+   "lang": "banglish",
+   "detected": "banglish",
+   "english": "What are the symptoms of pneumonia r?",
+   "term_in_translation": true,
+   "term_in_top3_passages": true
+  },
+  {
+   "id": "antibiotic-bn",
+   "lang": "bn",
+   "detected": "bn",
+   "english": "When should antibiotics be taken?",
+   "term_in_translation": true,
+   "term_in_top3_passages": true
+  },
+  {
+   "id": "antibiotic-banglish",
+   "lang": "banglish",
+   "detected": "banglish",
+   "english": "When should antibiotics be taken?",
+   "term_in_translation": true,
+   "term_in_top3_passages": true
+  },
+  {
+   "id": "paracetamol-bn",
+   "lang": "bn",
+   "detected": "bn",
+   "english": "What are the side effects of paracetamol?",
+   "term_in_translation": true,
+   "term_in_top3_passages": false
+  },
+  {
+   "id": "paracetamol-banglish",
+   "lang": "banglish",
+   "detected": "banglish",
+   "english": "What are the side effects of paracetamol?",
+   "term_in_translation": true,
+   "term_in_top3_passages": false
+  },
+  {
+   "id": "headache-bn",
+   "lang": "bn",
+   "detected": "bn",
+   "english": "What do I do if I have a headache?",
+   "term_in_translation": true,
+   "term_in_top3_passages": true
+  },
+  {
+   "id": "headache-banglish",
+   "lang": "banglish",
+   "detected": "banglish",
+   "english": "What do I do if I have a headache?",
+   "term_in_translation": true,
+   "term_in_top3_passages": true
+  },
+  {
+   "id": "cholera-bn",
+   "lang": "bn",
+   "detected": "bn",
+   "english": "What are the symptoms and treatments for cholera?",
+   "term_in_translation": true,
+   "term_in_top3_passages": true
+  },
+  {
+   "id": "cholera-banglish",
+   "lang": "banglish",
+   "detected": "banglish",
+   "english": "What are the symptoms and treatments for cholera?",
+   "term_in_translation": true,
+   "term_in_top3_passages": true
+  },
+  {
+   "id": "jaundice-bn",
+   "lang": "bn",
+   "detected": "bn",
+   "english": "What should you do if you have jaundice?",
+   "term_in_translation": true,
+   "term_in_top3_passages": true
+  },
+  {
+   "id": "jaundice-banglish",
+   "lang": "banglish",
+   "detected": "banglish",
+   "english": "What should you do if you have jaundice?",
+   "term_in_translation": true,
+   "term_in_top3_passages": true
+  },
+  {
+   "id": "anaemia-bn",
+   "lang": "bn",
+   "detected": "bn",
+   "english": "What causes anemia?",
+   "term_in_translation": true,
+   "term_in_top3_passages": true
+  },
+  {
+   "id": "anaemia-banglish",
+   "lang": "banglish",
+   "detected": "banglish",
+   "english": "What causes anemia?",
+   "term_in_translation": true,
+   "term_in_top3_passages": true
+  },
+  {
+   "id": "allergy-bn",
+   "lang": "bn",
+   "detected": "bn",
+   "english": "What is the most common cause of allergies?",
+   "term_in_translation": true,
+   "term_in_top3_passages": true
+  },
+  {
+   "id": "allergy-banglish",
+   "lang": "banglish",
+   "detected": "banglish",
+   "english": "What causes allergy r?",
+   "term_in_translation": true,
+   "term_in_top3_passages": true
+  },
+  {
+   "id": "vaccine-bn",
+   "lang": "bn",
+   "detected": "bn",
+   "english": "Why do children get vaccinated?",
+   "term_in_translation": true,
+   "term_in_top3_passages": true
+  },
+  {
+   "id": "vaccine-banglish",
+   "lang": "banglish",
+   "detected": "banglish",
+   "english": "Why is the vaccine for children deoya?",
+   "term_in_translation": true,
+   "term_in_top3_passages": true
+  },
+  {
+   "id": "pregnancy-bn",
+   "lang": "bn",
+   "detected": "bn",
+   "english": "What precautions are needed when you get pregnant?",
+   "term_in_translation": true,
+   "term_in_top3_passages": true
+  },
+  {
+   "id": "pregnancy-banglish",
+   "lang": "banglish",
+   "detected": "banglish",
+   "english": "Does pregnancy require caution?",
+   "term_in_translation": true,
+   "term_in_top3_passages": true
+  },
+  {
+   "id": "burn-bn",
+   "lang": "bn",
+   "detected": "bn",
+   "english": "What's the first line of treatment if you burn?",
+   "term_in_translation": true,
+   "term_in_top3_passages": true
+  },
+  {
+   "id": "burn-banglish",
+   "lang": "banglish",
+   "detected": "banglish",
+   "english": "What's the first line of treatment if you burn?",
+   "term_in_translation": true,
+   "term_in_top3_passages": true
+  },
+  {
+   "id": "snakebite-bn",
+   "lang": "bn",
+   "detected": "bn",
+   "english": "What's the snake bite to do?",
+   "term_in_translation": true,
+   "term_in_top3_passages": true
+  },
+  {
+   "id": "snakebite-banglish",
+   "lang": "banglish",
+   "detected": "banglish",
+   "english": "What's the snake bite to do?",
+   "term_in_translation": true,
+   "term_in_top3_passages": true
+  },
+  {
+   "id": "hepatitis-bn",
+   "lang": "bn",
+   "detected": "bn",
+   "english": "How does hepatitis B spread?",
+   "term_in_translation": true,
+   "term_in_top3_passages": true
+  },
+  {
+   "id": "hepatitis-banglish",
+   "lang": "banglish",
+   "detected": "banglish",
+   "english": "How does hepatitis B spread?",
+   "term_in_translation": true,
+   "term_in_top3_passages": true
+  },
+  {
+   "id": "cough-bn",
+   "lang": "bn",
+   "detected": "bn",
+   "english": "What if the cough lasts more than two weeks?",
+   "term_in_translation": true,
+   "term_in_top3_passages": true
+  },
+  {
+   "id": "cough-banglish",
+   "lang": "banglish",
+   "detected": "banglish",
+   "english": "What if the cough lasts more than two weeks?",
+   "term_in_translation": true,
+   "term_in_top3_passages": true
+  },
+  {
+   "id": "gastritis-bn",
+   "lang": "bn",
+   "detected": "bn",
+   "english": "What causes gastric or stomach ulcers?",
+   "term_in_translation": true,
+   "term_in_top3_passages": true
+  },
+  {
+   "id": "gastritis-banglish",
+   "lang": "banglish",
+   "detected": "banglish",
+   "english": "What causes gastric or stomach ulcers?",
+   "term_in_translation": true,
+   "term_in_top3_passages": true
+  },
+  {
+   "id": "kidney-bn",
+   "lang": "bn",
+   "detected": "bn",
+   "english": "What are the symptoms of kidney disease?",
+   "term_in_translation": true,
+   "term_in_top3_passages": true
+  },
+  {
+   "id": "kidney-banglish",
+   "lang": "banglish",
+   "detected": "banglish",
+   "english": "What are the symptoms of kidney disease?",
+   "term_in_translation": true,
+   "term_in_top3_passages": true
+  }
+ ]
+}

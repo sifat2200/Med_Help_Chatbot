@@ -154,7 +154,9 @@
       img.src = opts.image;
       bubble.appendChild(img);
     }
+    if (opts.understood) bubble.appendChild(el("div", "understood", "বোঝা প্রশ্ন (I understood): " + opts.understood));
     const body = el("div", "body");
+    if (/[\u0980-\u09FF]/.test(text)) body.lang = "bn";  // Bangla answers use the Bangla font and hyphenation rules
     renderRich(body, text);
     bubble.appendChild(body);
     if (opts.citations && opts.citations.length) bubble.appendChild(renderCitations(opts.citations));
@@ -210,7 +212,9 @@
       row,
       setStage(name) {
         label.dataset.stage = name;
-        label.textContent = name === "searching" ? "Searching the medical library…" : "Reading the best passages and writing…";
+        label.textContent = name === "searching" ? "Searching the medical library…"
+          : name === "translating" ? "Translating the answer to Bangla… অনুবাদ হচ্ছে…"
+          : "Reading the best passages and writing…";
       },
       remove() { clearInterval(timer); row.remove(); },
     };
@@ -295,7 +299,7 @@
       if (raf) cancelAnimationFrame(raf);
       thinking.remove();
       if (final) {
-        const opts = { citations: final.citations, lowConfidence: final.low_confidence, emergency: final.emergency, error: final.status === "error" };
+        const opts = { citations: final.citations, lowConfidence: final.low_confidence, emergency: final.emergency, error: final.status === "error", understood: final.understood };
         if (draft) {
           draft.row.className = "msg bot" + (opts.emergency ? " emergency" : "") + (opts.error ? " error" : "");
           draft.bubble.className = "bubble fresh";
