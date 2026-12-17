@@ -36,10 +36,12 @@ when a request is unsafe (emergencies, prescribing, personal dosing, prompt inje
 ## 🎬 Demo
 
 <p align="center">
-  <img src="docs/media/medhelp-demo.gif" alt="MedHelp demo: asking a question, streaming answer with sources, reading a prescription through the live camera" width="85%">
+  <video src="https://github.com/sifat2200/Med_Help_Chatbot/raw/main/docs/media/medhelp-demo.mp4" poster="https://github.com/sifat2200/Med_Help_Chatbot/raw/main/docs/media/04-answer-with-sources.png" controls muted playsinline width="100%">
+    <img src="docs/media/medhelp-demo.gif" alt="MedHelp demo: asking a question, streaming answer with sources, reading a prescription through the live camera" width="85%">
+  </video>
 </p>
 
-The animation above is a fast preview. **[Watch the full video (1080p, about 1.5 minutes) in the browser](https://github.com/sifat2200/Med_Help_Chatbot/blob/main/docs/media/medhelp-demo.mp4)** (theme switch, emergency answer, a sourced answer, and a prescription read through the live camera). The waiting time of the real local model is sped up and labelled in the video.
+Full 1080p video (about 1.5 minutes): theme switch, emergency answer, a sourced answer, and a prescription read through the live camera. The waiting time of the real local model is sped up and labelled in the video. If your browser does not show the player, the file is [docs/media/medhelp-demo.mp4](docs/media/medhelp-demo.mp4) (download) and the fallback animation above is [docs/media/medhelp-demo.gif](docs/media/medhelp-demo.gif).
 
 <p align="center">
   <img src="docs/media/01-home-dark.png" alt="MedHelp home screen, dark theme" width="48%">
