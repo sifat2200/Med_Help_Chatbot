@@ -91,3 +91,4 @@ model/embedder-onnx/
 .github/modernize/
 HANDOFF.md
 docs/media/*.webm
+data/tessdata/

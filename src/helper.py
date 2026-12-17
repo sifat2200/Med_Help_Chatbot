@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import hashlib
 import itertools
+import os
 import re
 from collections import Counter, OrderedDict
 from pathlib import Path
@@ -47,6 +48,24 @@ def _tesseract_exe() -> str | None:
     return str(win) if win.is_file() else None
 
 
+def _local_tessdata(lang: str) -> Path | None:
+    """Folder with the requested ``*.traineddata`` files: ``TESSDATA_DIR`` or ``data/tessdata`` of this project.
+
+    Lets Bengali (or any language) work without admin rights to ``C:\\Program Files``.
+    """
+    d = Path(os.environ.get("TESSDATA_DIR") or Path(__file__).resolve().parent.parent / "data" / "tessdata")
+    need = [x for x in lang.split("+") if x]
+    return d if d.is_dir() and all((d / f"{x}.traineddata").is_file() for x in need) else None
+
+
+def bengali_ocr_available() -> bool:
+    exe = _tesseract_exe()
+    if exe is None:
+        return False
+    system_ok = all((Path(exe).parent / "tessdata" / f"{x}.traineddata").is_file() for x in ("ben", "eng"))
+    return system_ok or _local_tessdata("ben+eng") is not None
+
+
 def ocr_pdf_pages(path: Path, cache_dir: Path, wanted: list[int], lang: str = "eng", scale: float = 2.2,
                   log=print) -> dict[int, str]:
     """OCR the given 1-based page numbers of a scanned PDF (local Tesseract + pypdfium2).
@@ -69,7 +88,8 @@ def ocr_pdf_pages(path: Path, cache_dir: Path, wanted: list[int], lang: str = "e
         return {}
     pytesseract.pytesseract.tesseract_cmd = exe
     cache_dir.mkdir(parents=True, exist_ok=True)
-    cache_file = cache_dir / f"{path.name}.{path.stat().st_size}.json"
+    lang_tag = "" if lang == "eng" else "." + lang.replace("+", "-")  # keeps the old English cache valid
+    cache_file = cache_dir / f"{path.name}.{path.stat().st_size}{lang_tag}.json"
     cache: dict[str, str] = {}
     if cache_file.is_file():
         try:
@@ -81,6 +101,10 @@ def ocr_pdf_pages(path: Path, cache_dir: Path, wanted: list[int], lang: str = "e
         log(f"[ocr]  {path.name}: reading {len(todo)} scanned pages with Tesseract (cached for next time)")
         pdf = pdfium.PdfDocument(str(path))
         t0 = time.time()
+        local = _local_tessdata(lang)
+        previous_prefix = os.environ.get("TESSDATA_PREFIX")
+        if local is not None:
+            os.environ["TESSDATA_PREFIX"] = str(local)
         try:
             for n, pno in enumerate(todo, start=1):
                 try:
@@ -95,8 +119,26 @@ def ocr_pdf_pages(path: Path, cache_dir: Path, wanted: list[int], lang: str = "e
                     log(f"[ocr]  {path.name}: {n}/{len(todo)} pages, ~{rate * (len(todo) - n) / 60:.0f} min left")
         finally:
             pdf.close()
+            if local is not None:
+                if previous_prefix is None:
+                    os.environ.pop("TESSDATA_PREFIX", None)
+                else:
+                    os.environ["TESSDATA_PREFIX"] = previous_prefix
             cache_file.write_text(json.dumps(cache), encoding="utf-8")
     return {p: cache.get(str(p), "") for p in wanted}
+
+
+_BENGALI_DEPENDENT_FIRST = re.compile(r"^[\u09BE-\u09CC\u09CD\u09D7]")
+
+
+def bengali_text_is_garbled(text: str) -> bool:
+    """True for a Bengali page whose text layer is broken (legacy font: U+FFFD and vowel signs starting words)."""
+    letters = len(re.findall(r"[\u0980-\u09FF]", text))
+    if letters < 40 or letters < 0.1 * len(text):
+        return False
+    words = [w for w in text.split() if re.search(r"[\u0980-\u09FF]", w)]
+    vowel_first = sum(1 for w in words if _BENGALI_DEPENDENT_FIRST.match(w))
+    return text.count("\ufffd") >= 0.03 * letters or vowel_first >= 0.03 * max(len(words), 1)
 
 
 def load_pdf(data_dir: str | Path, ocr: bool = True, ocr_lang: str = "eng") -> list[dict]:
@@ -133,6 +175,20 @@ def load_pdf(data_dir: str | Path, ocr: bool = True, ocr_lang: str = "eng") -> l
             for i, text in read.items():
                 doc_pages[i - 1]["text"] = text
             with_text = sum(bool(p["text"].strip()) for p in doc_pages)
+        # Bengali pages whose text layer is garbled (legacy fonts) are read again as images with Bengali OCR
+        garbled = [i for i, p in enumerate(doc_pages, start=1) if bengali_text_is_garbled(p["text"])] if ocr else []
+        if garbled:
+            if bengali_ocr_available():
+                print(f"[ocr]  {path.name}: re-reading {len(garbled)} Bengali page(s) with a garbled text layer (ben+eng)")
+                fixed = 0
+                for i, text in ocr_pdf_pages(path, Path(data_dir) / "ocr_cache", garbled, "ben+eng").items():
+                    if len(text.strip()) >= 20:
+                        doc_pages[i - 1]["text"] = text
+                        fixed += 1
+                print(f"[ocr]  {path.name}: {fixed}/{len(garbled)} Bengali page(s) replaced by OCR text")
+            else:
+                print(f"[ocr]  {path.name}: {len(garbled)} Bengali page(s) have a garbled text layer; install "
+                      "ben.traineddata into data/tessdata/ (see DEPLOYMENT.md) to read them with OCR")
         note = "" if with_text else "  <- no extractable text (scanned images?); it will add nothing to the knowledge base"
         print(f"[ok]   {path.name}: {n_pages} pages, {with_text} with text{note}")
         pages.extend(doc_pages)

@@ -53,9 +53,24 @@ The Python packages (`pytesseract`, `opencv-python-headless`, `Pillow`) come wit
 Without Tesseract the app still runs: `/health` shows `prescription_reader: unavailable` and the photo button reports that reading photos isn't set up (users can still type medicine names).
 
 * **Languages:** only English (`eng`) is installed by default, which suits printed English medicine names. For Bangla text download `ben.traineddata` from <https://github.com/tesseract-ocr/tessdata_fast> into Tesseract's `tessdata` folder and set `OCR_LANGS=eng+ben`. Bangla accuracy has **not** been measured here.
+
 * **Extra medicine names / brand names:** create `data/medicine_lexicon.txt` (not secret, so it is *not* git-ignored; commit it only if you have verified it), one entry per line: `Name` or `Brand|generic` (for example `Napa|paracetamol`); `#` starts a comment. Brand-to-generic mappings are deliberately **not** built in, because a wrong mapping would be worse than none: only add ones you have verified.
 * **Printed text only.** Handwritten prescriptions generally cannot be read reliably; the UI says so and asks users to type the names.
 * **Evaluate on your own images** (the bundled evaluation uses synthetic images only): `python -m evaluation.run_prescription_eval`.
+
+### Bengali OCR for the knowledge base (PDFs)
+Some Bengali PDFs use legacy fonts, so their text layer is garbled (broken letters, `\ufffd`). `store_index.py` detects such pages
+and re-reads **only those pages** as images with Tesseract `ben+eng`. It needs the Bengali language file, which can live inside
+the project (no admin rights needed):
+```bash
+mkdir data/tessdata
+curl -L -o data/tessdata/ben.traineddata https://github.com/tesseract-ocr/tessdata_best/raw/main/ben.traineddata   # ~11 MB
+cp "C:/Program Files/Tesseract-OCR/tessdata/eng.traineddata" data/tessdata/                                         # the English file
+python store_index.py --reset        # OCR results are cached in data/ocr_cache/, so reruns are fast
+```
+`data/tessdata/` is git-ignored. Without the Bengali file the garbled pages are kept as they are and a hint is printed.
+Note: the default embedding model (`all-MiniLM-L6-v2`) and Llama 2 are English-oriented; clean Bengali text makes the
+pages readable, but Bengali *questions* would need a multilingual embedding model and a Bengali-capable LLM.
 
 ## 4. Environment variables
 All are documented in `.env.example`. The important ones:
