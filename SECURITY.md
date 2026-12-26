@@ -5,11 +5,11 @@ medical-device regulation, and must not be described as compliant.** Do not depl
 security, privacy, legal and clinical review.
 
 ## Reporting a vulnerability
-Open a private report with the maintainers (contact addresses are in the README) instead of a public issue. Please do not include real health data.
+Contact the maintainer privately (LinkedIn profile in the README) instead of opening a public issue. Please do not include real health data.
 
-## Immediate action required: leaked key
-The original `research/trials.ipynb` contained a live Pinecone API key. It has been redacted in the file, but **it remains in any
-copy/clone/history made earlier. Revoke it in the Pinecone console and create a new one.**
+## Past incident: exposed key (resolved)
+An early version of `research/trials.ipynb` contained a Pinecone API key, and that version is still in the Git history. The maintainer has
+since deleted the key in Pinecone. Keys are now read only from the environment or a git-ignored `.env` file.
 
 ## Data handling
 

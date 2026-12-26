@@ -29,7 +29,7 @@ when a request is unsafe (emergencies, prescribing, personal dosing, prompt inje
 > diagnosis, treatment decisions, or emergencies. In an emergency call your local emergency number (999 in Bangladesh).
 > It has **not** been clinically validated or reviewed by clinicians, and no regulatory or privacy-law compliance is claimed.
 
-> 🔑 **Security notice:** an earlier version of the notebook contained a live Pinecone API key. It is redacted now, but **revoke it in Pinecone** if you have not already. See [SECURITY.md](SECURITY.md).
+> 🔒 **Security and privacy:** see [SECURITY.md](SECURITY.md) for how data is handled and which controls are in place.
 
 ---
 
