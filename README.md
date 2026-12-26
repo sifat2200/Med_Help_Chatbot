@@ -215,13 +215,11 @@ North South University, Bangladesh
 
 ## 🤝 Contributors
 
-Group details:
-Group: 08
-Member 01: Shoumik Sarkar ID: 2211320042 Email: shoumik.sarkar@northsouth.edu
+Built as a group project (Group 08) at North South University:
 
-Member 02: Anik Barua ID: 2211155642 Email: anik.barua01@northsouth.edu
-
-Member 03: Md. Shefatullah Bin Sadik ID: 2222538642 Email: shefatullah.sadik@northsouth.edu
+- Shoumik Sarkar
+- Anik Barua
+- Md. Shefatullah Bin Sadik
 
 ---
 
